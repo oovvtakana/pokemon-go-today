@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ポケモンGO 今日やること</title>
+<meta name="description" content="ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="theme-color" content="#0a5a68">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GO今日">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c21);--ink:light-dark(#10262c,#eaf4f3);--sub:light-dark(#4b6067,#a5bcc0);--line:light-dark(#d3dfe0,#28424a);--sea:light-dark(#0a5a68,#083f4a);--red:light-dark(#c8321f,#ff8a75);--soft:light-dark(#e3f1f1,#13303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800}h2{font-size:clamp(24px,4.5vw,32px);line-height:1.2;font-weight:800;margin-bottom:14px}h3{font-size:18px;line-height:1.35;font-weight:800}
+a{color:inherit;text-underline-offset:3px}small{font-size:13px;color:var(--sub)}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+body{padding-bottom:72px}
+.hero{background:var(--sea);color:#fff;padding-block:14px 10px}
+.top{display:grid;grid-template-columns:1fr 128px;gap:14px;align-items:center}
+.dial{width:100%;display:block;order:2}
+.dial text{font-family:inherit;font-weight:800}
+#lead{margin-top:6px;font-size:15px;line-height:1.5}
+@media(max-width:699px){.dial .h,.dial .w{display:none}.dial .m{font-size:50px;transform:translateY(10px)}h1{font-size:30px}}
+@media(min-width:700px){.top{grid-template-columns:1fr 300px;gap:40px}.hero{padding-block:26px 16px}#lead{font-size:18px}}
+#days{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding:4px 2px 6px}
+#days button{flex:none;width:54px;min-height:50px;border:0;border-radius:14px;background:#ffffff1f;color:#fff;font:inherit;font-size:13px;line-height:1.25;cursor:pointer}
+#days button b{display:block;font-size:16px;font-weight:800}
+#days [aria-pressed=true]{background:#ffd23f;color:#10262c}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{display:grid;place-items:center;min-height:56px;text-decoration:none;font-weight:800;font-size:15px;color:var(--sub)}
+nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
+[hidden]{display:none!important}
+</style>
+<nav aria-label="表示の切り替え"><a href="#today">今日</a><a href="#coming">これから</a><a href="#pokefuta">ポケふた</a></nav>
+<div data-v="today">
+<header class="hero band"><div class="in">
+ <div class="top">
+  <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="24時間ダイヤル。その日のイベント開催時間"></svg>
+  <div><h1 id="title">今日やること</h1><p id="lead"></p></div>
+ </div>
+ <div id="days" role="group" aria-label="日付を選ぶ"></div>
+</div></header>
+
+<style>
+.do{padding-top:6px}
+#todo li{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line);align-items:start}
+#todo input{appearance:none;width:28px;height:28px;border:3px solid light-dark(#0a5a68,#7cc4cc);border-radius:50%;margin:16px 0 0;background:var(--bg);cursor:pointer}
+#todo input:checked{background:radial-gradient(circle,#ffd23f 0 45%,#0a5a68 48%)}
+#todo input:checked+details{opacity:.5}
+#todo summary{list-style:none;cursor:pointer;padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+#todo summary::-webkit-details-marker{display:none}
+#todo strong{font-size:19px;line-height:1.35;font-weight:800}
+#todo summary small{grid-column:1/-1;font-size:14px;line-height:1.4}
+#todo i{align-self:start;margin-top:2px;font-style:normal;font-size:13px;font-weight:800;border-radius:7px;padding:2px 8px;background:var(--soft);display:flex;gap:6px;align-items:center;white-space:nowrap}
+#todo i::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);border:1px solid #0004}
+#todo i.due{background:var(--red);color:var(--bg)}
+#todo details p{font-size:15px;padding:0 0 13px}
+#more>summary{cursor:pointer;font-weight:800;min-height:44px;padding-top:10px}
+#all{display:grid;gap:0 48px}@media(min-width:700px){#all{grid-template-columns:1fr 1fr}}
+#all li{padding:11px 0;border-bottom:1px solid var(--line)}#all b{font-weight:800;display:block;line-height:1.4}#all span{font-size:14px;color:var(--sub)}
+</style>
+<section class="band do"><div class="in"><ul id="todo"></ul>
+<p style="margin:10px 0 14px"><small>名前をタップすると、くわしいやり方が開きます。</small></p>
+<details id="more"><summary>開催中のイベントをすべて見る</summary><ul id="all"></ul></details>
+</div></section>
+</div>
+
+<style>
+.next{background:var(--soft)}
+#next{display:grid;gap:0 48px}@media(min-width:700px){#next{grid-template-columns:1fr 1fr}}
+#next li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+#next time{font-weight:800;font-size:20px;line-height:1.25}#next time small{display:block}
+#next b{font-weight:800;line-height:1.4;display:block}#next p{font-size:14px;color:var(--sub)}
+</style>
+<section class="band next" data-v="coming"><div class="in"><h2>これから始まるもの</h2><ol id="next"></ol></div></section>
+
+<style>
+.futa{display:grid;gap:18px;margin:18px 0 30px}@media(min-width:700px){.futa{grid-template-columns:1fr 1fr}}
+.futa article{background:var(--sea);color:#fff;border-radius:20px;padding:20px}
+.futa p{font-size:15px;margin-top:6px}.futa .km{font-size:32px;margin:0;font-weight:800;line-height:1.1;color:#ffd23f}.futa .km small{color:#fff;font-size:14px;margin-left:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-top:14px;border-radius:22px;background:#ffd23f;color:#10262c;font-weight:800;text-decoration:none}
+.here{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#locBtn{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#ffd23f;color:#10262c;font:inherit;font-weight:800;cursor:pointer}
+.here label{font-size:14px;color:var(--sub)}#spot{min-height:44px;font:inherit;font-size:16px;border-radius:10px;padding:0 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#locMsg{font-size:14px;color:var(--sub);margin-top:8px}
+.paste{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px}.paste summary{cursor:pointer;font-weight:800;min-height:44px;padding-top:9px}.paste ol{list-style:decimal;padding-left:1.4em;font-size:15px}
+#coord{min-height:44px;font:inherit;font-size:16px;border-radius:10px;padding:0 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 180px}
+#coordBtn{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--sea);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+#far li{padding:11px 0;border-bottom:1px solid var(--line)}
+#far .r{display:flex;justify-content:space-between;gap:12px;font-weight:800}#far .r span{flex:none}
+#far .bar{height:8px;border-radius:4px;background:#f0a500;margin:6px 0}#far p{font-size:14px;color:var(--sub)}
+</style>
+<section class="band" data-v="pokefuta"><div class="in">
+ <h2>東京23区のポケふたは上野公園の2枚</h2>
+ <p>2枚は約100mしか離れていないので、まとめて回れます。</p>
+ <div class="here"><button type="button" id="locBtn">現在地を取得</button><label for="spot">場所を選ぶ</label><select id="spot"></select></div>
+ <details class="paste"><summary>Googleマップの現在地を使う</summary>
+ <ol><li>Googleマップで青い点（現在地）のあたりを長押しする</li><li>上の検索欄に出た「35.69, 139.76」のような数字を長押ししてコピー</li><li>下に貼り付けて「この場所で計算」を押す</li></ol>
+ <div class="here"><label for="coord" hidden>座標</label><input id="coord" inputmode="decimal" placeholder="35.68, 139.76" autocomplete="off"><button type="button" id="coordBtn">この場所で計算</button></div>
+ <p><a class="btn" href="https://www.google.com/maps">Googleマップを開く</a></p></details>
+ <p id="locMsg" role="status"></p>
+ <div class="futa">
+  <article><p class="km"><span data-km="0"></span><small>台東区上野公園7-20</small></p><h3>チゴラス・ソーナノ</h3><p>国立科学博物館の出口付近。実物大シロナガスクジラの近く。JR上野駅 公園口から徒歩約5分。</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E5%9B%BD%E7%AB%8B%E7%A7%91%E5%AD%A6%E5%8D%9A%E7%89%A9%E9%A4%A8">ここへの道順</a></article>
+  <article><p class="km"><span data-km="1"></span><small>台東区上野公園13-9</small></p><h3>ヤジロン・ドーミラー</h3><p>東京国立博物館の入場門付近。郵便ポストの前。</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E6%9D%B1%E4%BA%AC%E5%9B%BD%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8">ここへの道順</a></article>
+ </div>
+ <p style="margin-bottom:28px"><b>月曜日は両館とも原則休館です。</b>科学博物館は12月28日〜1月1日も休館。休館日に見られるかは確認できていないので、開館日に行くのが確実です。</p>
+ <h2>そのほかの近いポケふた</h2>
+ <ul id="far"></ul>
+ <p style="margin-top:16px"><a href="https://local.pokemon.jp/manhole/">全国の場所を公式サイト「ポケふた」で探す</a></p>
+</div></section>
+
+<footer class="band next"><div class="in"><p id="upd"></p>
+<p><small>時刻は日本時間。日付が変わると表示も切り替わります。予定は変更されることがあるので、ゲーム内の「今日」画面も確認してください。個人用の非公式ページです。</small></p>
+<p><small>情報元：<a href="https://pokemongo.com/ja/news/new-years-2027">Pokémon GO公式</a>、<a href="https://pokemongo.gamewith.jp/article/show/590093">GameWith(12月)</a>、<a href="https://pokemongo.gamewith.jp/article/show/595620">GameWith(1月)</a>、<a href="https://9db.jp/pokemongo/data/26946">9db</a>、<a href="https://pokemongohub.net/post/event/this-week-in-pokemon-go-december-21-27-2026/">Pokémon GO Hub</a>、<a href="https://doctorpokegogo.com/pokemon-go-weekly-december-21-27-2026/">ポケごご</a>、<a href="https://pokefuta.com/manhole/172">pokefuta.com</a>、<a href="https://ogurigo.jp/pokemon-manholes-across-japan/">ogurigo</a></small></p>
+</div></footer>
+
+<script>
+{
+/* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
+ s/e: 日本時間 YYYY-MM-DDTHH:MM。n:名前 d:内容 q:ひと目で分かるやること(20字以内、todoがあれば必ず付ける) todo:くわしいやり方(無ければ一覧のみ) p:優先度(小さいほど上) bg:1=長期開催 */
+const UPDATED='2026-12-23';
+const EVENTS=[
+{s:'2026-12-21T06:00',e:'2026-12-27T21:00',n:'マックスバトル：アローラサンド',d:'弱点はほのお・かくとう・じめん',bg:1},
+{s:'2026-12-22T10:00',e:'2026-12-28T20:00',n:'ウィンターイベント',d:'色違いタンドンが初登場。ホリデー衣装のモンジャラ、パルデアウパーなども',q:'★1レイドで色違いタンドンを狙う',todo:'★1レイドで色違いタンドン、野生でホリデー衣装のモンジャラとパルデアウパーを狙う。★3レイドには衣装のモジャンボとドオー。',p:2},
+{s:'2026-12-22T10:00',e:'2026-12-28T20:00',n:'GOパス：ウィンターイベント',d:'無料。ランク1でふか距離1/2、ランク20でレイドXP1.5倍',q:'ランク1まで上げる',todo:'まずランク1まで上げて、これから入れるタマゴのふか距離を半分にする。26日0時からはGOポイントの上限がなくなるので、一気に進めるならそこで。',p:3},
+{s:'2026-12-23T06:00',e:'2026-12-29T21:00',n:'伝説レイド：ルギア',d:'色違いあり。弱点はいわ・でんき・こおり・ゴースト・あく',q:'でんき・いわで挑む',todo:'ルギアのレイドに参加する。でんき・いわ・ゴーストなどが有効です。',p:5},
+{s:'2026-12-23T18:00',e:'2026-12-23T19:00',n:'レイドアワー：ルギア',d:'周辺のジムにルギアが一斉に登場',q:'18時にジムへ行く',todo:'18時に人の集まるジムへ。レイドパスを残しておきます。',p:1},
+{s:'2026-12-23T06:00',e:'2026-12-29T21:00',n:'メガレイド：メガオニゴーリ',d:'スーパーマックスレベルが解放。弱点はほのお・かくとう・いわ・はがね',q:'今週のレイドの優先候補',todo:'こおりタイプの火力を伸ばせるので、今週のレイドでは優先候補です。',p:4},
+{s:'2026-12-24T18:00',e:'2026-12-24T19:00',n:'スポットライトアワー：デリバード',d:'捕まえたときのXPが2倍',q:'しあわせタマゴを使って捕まえる',todo:'「しあわせタマゴ」を使って1時間たくさん捕まえる。',p:1},
+{s:'2026-12-26T11:00',e:'2026-12-26T17:00',n:'リーシャンふかの日',d:'ふか距離1/2、ふか時のアメ2倍、色違い確率アップ',q:'2kmタマゴを集めて歩く',todo:'前日までにタマゴの枠を空け、当日はポケストップで2kmタマゴを集めて歩く。無料タイムチャレンジも17時までに。',p:1},
+{s:'2026-12-28T06:00',e:'2026-12-28T21:00',n:'マックスマンデー：コイキング',d:'ダイマックスのコイキング',q:'パワースポットで1回勝つ',todo:'パワースポットで戦う。難易度は★1で挑みやすい相手です。',p:3},
+{s:'2026-12-28T06:00',e:'2027-01-03T21:00',n:'マックスバトル：コイキング',d:'★1。弱点はでんき・くさ',bg:1},
+{s:'2026-12-29T10:00',e:'2027-01-04T20:00',n:'お正月2027',d:'リサーチで色違いのケーシィ、エイパム、アシマリに出会いやすい',q:'タイムチャレンジのコースを選ぶ',todo:'選択式タイムチャレンジを受け取り、欲しいポケモンのコースを選ぶ。カーブボールはケーシィ、ポケストップはエイパム、きのみはアシマリ。',p:2},
+{s:'2026-12-30T06:00',e:'2027-01-05T21:00',n:'伝説レイド：トルネロス・ボルトロス・ランドロス',d:'れいじゅうフォルム。色違いあり',q:'こおりタイプで挑む',todo:'持っていない1体から挑む。3体ともこおり技が効きます。',p:4},
+{s:'2026-12-30T18:00',e:'2026-12-30T19:00',n:'レイドアワー：れいじゅうフォルム3体',d:'トルネロス、ボルトロス、ランドロス',q:'18時にジムへ行く',todo:'18時に人の集まるジムへ。',p:1},
+{s:'2026-12-30T06:00',e:'2027-01-05T21:00',n:'メガレイド：メガタイレーツ',d:'弱点はひこう・エスパー・フェアリー',q:'ひこう・エスパーで挑む',todo:'ひこう・エスパー・フェアリーの技で挑む。',p:5},
+{s:'2026-12-31T18:00',e:'2026-12-31T19:00',n:'スポットライトアワー：プラスル・マイナン',d:'捕まえたときのアメが2倍',q:'パイルのみでアメを集める',todo:'「パイルのみ」も使ってアメを集める。',p:1},
+{s:'2027-01-02T14:00',e:'2027-01-02T17:00',n:'コミュニティ・デイ(復刻)：キモリ',d:'捕まえたときのXPが3倍。21時までにジュカインへ進化で「ハードプラント」',q:'キモリをたくさん捕まえる',todo:'14時から「おこう」を使ってキモリを捕まえる(3時間続きます)。良い1匹は21時までにジュカインへ進化させると、特別な技「ハードプラント」を覚えます。',p:1},
+{s:'2027-01-04T06:00',e:'2027-01-04T21:00',n:'マックスマンデー：ダンゴロ',d:'ダイマックスのダンゴロ',q:'パワースポットで1回勝つ',todo:'パワースポットで戦う。弱点はみず・くさ・かくとう・じめん・はがね。現地で勝つと「ふしぎなアメXL」がもらえます。',p:3},
+{s:'2027-01-04T06:00',e:'2027-01-10T21:00',n:'マックスバトル：ダンゴロ',d:'弱点はみず・くさ・かくとう・じめん・はがね',bg:1},
+{s:'2027-01-05T10:00',e:'2027-01-11T20:00',n:'冬の遠足：ウォーミングアップ',d:'色違いタタッコが初登場。色違いのワンリキーとズルッグに出会いやすい',q:'無料タイムチャレンジを進める',todo:'無料のタイムチャレンジを進め、11日20時までに報酬を受け取る。5kmタマゴをかえすと色違いタタッコも狙えます。',p:2},
+{s:'2027-01-05T10:00',e:'2027-01-11T20:00',n:'GOパス：冬の遠足',d:'無料。ランク10でポケストップのXP2倍、ランク20でふか距離1/2',q:'ランク20を目指す',todo:'毎日のタスクでポイントをためてランク20へ。9日10時からはポイントの上限がなくなります。無料報酬の受け取りは13日20時まで。',p:4},
+{s:'2027-01-05T10:00',e:'2027-02-02T10:00',n:'GOパス：1月',d:'無料報酬でレシラムに出会える',bg:1},
+{s:'2027-01-06T06:00',e:'2027-01-12T21:00',n:'伝説レイド：メガラティオス',d:'色違いあり。弱点はこおり・ドラゴン・フェアリー・むし・ゴースト・あく',q:'こおり・ドラゴンで挑む',todo:'人を集めて挑む。こおり・ドラゴン・フェアリーなどの技が有効です。',p:4},
+{s:'2027-01-06T18:00',e:'2027-01-06T19:00',n:'レイドアワー：メガラティオス',d:'周辺のジムにメガラティオスが一斉に登場',q:'18時にジムへ行く',todo:'18時に人の集まるジムへ。レイドパスを残しておきます。',p:1},
+{s:'2027-01-06T06:00',e:'2027-02-02T21:00',n:'シャドウレイド：シャドウパルキア',d:'弱点はドラゴン・フェアリー',bg:1},
+{s:'2027-01-07T18:00',e:'2027-01-07T19:00',n:'スポットライトアワー：ワンリキー',d:'博士に送ったときのアメが2倍',q:'捕まえて時間内に博士へ送る',todo:'ワンリキーを捕まえ、いらないポケモンは19時までにまとめて博士へ送る。',p:1},
+{s:'2027-01-09T14:00',e:'2027-01-09T17:00',n:'スーパーメガレイド・デイ：メガユキメノコ',d:'無料レイドパスが最大6個。色違いのユキメノコに出会いやすい',q:'ジムを回して無料パスでレイド',todo:'ジムのフォトディスクを回して無料のレイドパスを受け取り、人の集まるジムで挑む。弱点はほのお・いわ・ゴースト・あく・はがね。',p:1},
+{s:'2027-01-11T06:00',e:'2027-01-11T21:00',n:'マックスマンデー：ヤドン',d:'ダイマックスのヤドンが初登場',q:'パワースポットで1回勝つ',todo:'パワースポットで戦う。弱点はでんき・くさ・むし・ゴースト・あく。現地で勝つと「ふしぎなアメXL」がもらえます。',p:2},
+{s:'2027-01-11T06:00',e:'2027-01-17T21:00',n:'マックスバトル：ヤドン',d:'弱点はでんき・くさ・むし・ゴースト・あく',bg:1},
+{s:'2027-01-12T10:00',e:'2027-01-18T20:00',n:'選べるタイムチャレンジ(2回目)',d:'シーズン「うたた寝の途」の2回目',q:'コースを選んで進める',todo:'好きなコースを1つ選んで進める。18日20時までに報酬まで受け取ります。',p:3},
+{s:'2027-01-13T06:00',e:'2027-01-19T21:00',n:'メガレイド：メガラティアス',d:'弱点はこおり・ドラゴン・フェアリー・むし・ゴースト・あく',q:'こおり・ドラゴンで挑む',todo:'人を集めて挑む。こおり・ドラゴン・フェアリーなどの技が有効です。',p:4},
+{s:'2027-01-13T18:00',e:'2027-01-13T19:00',n:'レイドアワー：メガラティアス',d:'周辺のジムにメガラティアスが一斉に登場',q:'18時にジムへ行く',todo:'18時に人の集まるジムへ。レイドパスを残しておきます。',p:1},
+{s:'2027-01-14T18:00',e:'2027-01-14T19:00',n:'スポットライトアワー：マダツボミ',d:'捕まえたときのほしのすなが2倍',q:'たくさん捕まえてすなを稼ぐ',todo:'1時間マダツボミをたくさん捕まえて「ほしのすな」を稼ぐ。',p:1},
+{s:'2026-12-02T06:00',e:'2027-01-05T21:00',n:'シャドウレイド：シャドウディアルガ',d:'色違いあり',bg:1},
+{s:'2026-12-01T10:00',e:'2027-01-05T10:00',n:'GOパス：12月',d:'無料。ランク100でキュレムに出会える',bg:1},
+{s:'2026-12-01T10:00',e:'2027-03-01T10:00',n:'シーズン「うたた寝の途」',d:'3月1日まで',bg:1}
+];
+/* 曜日ごとのデイリーディスカバリー 0=日 */
+const WEEK={
+0:{f:'00:00',t:'23:59',n:'シーニックサンデー',d:'野生とルート中の出現が増える',q:'ルートを1本歩く',todo:'ルートを1本歩く。マテオに最大3回会えます。',p:6},
+2:{f:'10:00',t:'20:00',n:'ポケストップおひろめデイ',d:'最大5か所のおひろめに参加できる',q:'おひろめにポケモンを出す',todo:'近くの「おひろめ」に条件に合うポケモンを出しておく。',p:7},
+4:{f:'00:00',t:'23:59',n:'GOバトルリーグデイ',d:'勝利時のほしのすなが4倍、最大10セット',q:'バトルでほしのすなを稼ぐ',todo:'バトルを進めて「ほしのすな」を稼ぐ。',p:6},
+5:{f:'00:00',t:'23:59',n:'仲良しフライデー',d:'特別な交換の回数が増え、キラになりやすい',q:'フレンドと交換する',todo:'フレンドと交換する。必要なほしのすなは20%減ります。',p:6}
+};
+/* === DATA END === */
+const NEAR=[[35.7163,139.7762],[35.7188,139.7765]];
+const FAR=[
+['稲城市・ポケパーク カントー',35.6253,139.5175,'ピカチュウ・イーブイ。見るには有料・要予約の入場チケットが必要'],
+['所沢市・3枚',35.795,139.475,'YOT-TOKO(アーマーガア・ミニリュウ)、所沢駅西口(エアームド・ハクリュー)、所沢航空記念公園(カイリュー)'],
+['横浜市・みなとみらい周辺の4枚',35.455,139.638,'臨港パーク(ピカチュウ・ビクティニ・ゴンベ)、赤レンガパーク(ピカチュウ・ライチュウ)、日本丸メモリアルパーク(コダック・ピカチュウ・ワンリキー)、横浜マリンタワー(ピカチュウ・ペリッパー)'],
+['町田市・芹ヶ谷公園の6枚',35.5422,139.444,'フシギダネ、ヒトカゲ、ゼニガメ、ニョロモ、ポッポ・コラッタ、ナゾノクサ・ビードル・キャタピー'],
+['香取市・佐原の4枚',35.891,140.499,'ガラルカモネギ、ココガラ・タイレーツほか。佐原駅の周辺']
+];
+const SPOTS=[['東京駅',35.6812,139.7671],['上野駅',35.7138,139.7773],['秋葉原駅',35.6984,139.7731],['新宿駅',35.6896,139.7006],['渋谷駅',35.658,139.7016],['池袋駅',35.7295,139.7109],['品川駅',35.6285,139.7388],['横浜駅',35.4658,139.6223],['大宮駅',35.9064,139.6237],['千葉駅',35.6131,140.1134],['立川駅',35.6981,139.4139]];
+
+const $=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=x=>Date.parse(x+':00+09:00'),D=864e5,key=t=>new Date(t+324e5).toISOString().slice(0,10);
+const W='日月火水木金土',wd=k=>new Date(k+'T00:00Z').getUTCDay(),md=k=>+k.slice(5,7)+'/'+ +k.slice(8,10);
+const hm=t=>new Date(t+324e5).toISOString().slice(11,16).replace(/^0/,'');
+const COL=['#ffd23f','#ff8a75','#8fe3d0','#ffffff','#f7a8d0','#a9d0ff'];
+let sel=null;
+const load=k=>{try{return JSON.parse(localStorage.getItem('pogo-'+k))||[]}catch{return[]}};
+function dayItems(k){
+ const a=T(k+'T00:00'),b=a+D;
+ const L=EVENTS.map(x=>({...x,a:T(x.s),b:T(x.e)})).filter(x=>x.a<b&&x.b>a);
+ const w=WEEK[wd(k)];if(w)L.push({...w,a:T(k+'T'+w.f),b:T(k+'T'+w.t),daily:1});
+ return L.map(x=>({...x,last:!x.daily&&x.b<=b&&x.b-x.a>D,part:x.a>a||x.b<b-6e5}));
+}
+function arc(r,h1,h2){const P=h=>{const g=h/24*2*Math.PI-Math.PI/2;return (200+r*Math.cos(g)).toFixed(1)+' '+(200+r*Math.sin(g)).toFixed(1)};
+ return `M${P(h1)}A${r} ${r} 0 ${h2-h1>12?1:0} 1 ${P(h2)}`}
+function draw(){
+ const now=Date.now(),today=key(now),k=sel||today,a=T(k+'T00:00'),is=k===today,L=dayItems(k);
+ const timed=L.filter(x=>x.part&&!x.bg).sort((x,y)=>(x.p||9)-(y.p||9)).slice(0,6).sort((x,y)=>x.b-y.b);
+ $('title').textContent=is?'今日やること':md(k)+'('+W[wd(k)]+')';
+ const todo=L.filter(x=>x.todo&&!(is&&x.b<=now)).sort((x,y)=>(y.last-x.last)||x.p-y.p);
+ $('lead').textContent=todo.length?`${todo.length}つあります。まずは「${todo[0].n}」から。`:is?'今日の分は終わりました。':'この日の予定はまだ登録されていません。';
+ let g=`<circle cx="200" cy="206" r="192" fill="#042f38"/><circle cx="200" cy="200" r="192" fill="#5d6d73"/><circle cx="200" cy="200" r="186" fill="#3b4a50"/>`;
+ for(let h=0;h<24;h++){const q=h/24*2*Math.PI-Math.PI/2,c=Math.cos(q),s=Math.sin(q);
+  g+=h%6?`<circle cx="${200+176*c}" cy="${200+176*s}" r="${h%3?3:5}" fill="#8b9ca2"/>`:`<text x="${200+174*c}" y="${206+174*s}" class="h" text-anchor="middle" font-size="17" fill="#fff">${h}</text>`}
+ for(let i=0;i<6;i++)g+=`<circle cx="200" cy="200" r="${154-i*13}" fill="none" stroke="#2c393e" stroke-width="9"/>`;
+ timed.forEach((x,i)=>{const h1=Math.max(0,(x.a-a)/36e5),h2=Math.min(23.95,(x.b-a)/36e5);g+=`<path d="${arc(154-i*13,h1,h2)}" fill="none" stroke="${COL[i]}" stroke-width="9" stroke-linecap="round"/>`});
+ g+=`<circle cx="200" cy="200" r="78" fill="#0a5a68" stroke="#8b9ca2" stroke-width="3"/>`;
+ for(let i=0;i<6;i++)g+=`<g transform="rotate(${i*60} 200 200)" stroke="#2f7f8c" stroke-width="4" stroke-linecap="round" fill="none"><path d="M200 200V130M200 150l-11-10M200 150l11-10"/></g>`;
+ g+=`<text x="200" y="207" class="m" text-anchor="middle" font-size="44" fill="#fff">${md(k)}</text><text x="200" y="236" class="w" text-anchor="middle" font-size="19" fill="#ffd23f">${W[wd(k)]}曜日</text>`;
+ if(is){const q=(now-a)/D*360;g+=`<g transform="rotate(${q.toFixed(1)} 200 200)"><path d="M200 118V28" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M191 20h18l-9 15z" fill="#fff"/></g>`}
+ $('dial').innerHTML=g;
+ let b='';for(let i=0;i<14;i++){const q=key(now+i*D);b+=`<button type="button" data-k="${q}" aria-pressed="${q===k}">${i?W[wd(q)]:'今日'}<b>${md(q)}</b></button>`}
+ const sx=$('days').scrollLeft;$('days').innerHTML=b;$('days').scrollLeft=sx;
+ const done=load(k),open=[...document.querySelectorAll('#todo details[open]')].map(x=>x.dataset.n);
+ const when=x=>x.a>a&&!(is&&now>=x.a)?hm(x.a)+'から':x.b<a+D-6e5?hm(x.b)+'まで':x.daily?'1日中':md(key(x.b))+(x.b-T(key(x.b)+'T00:00')<432e5?' '+hm(x.b):'')+'まで';
+ $('todo').innerHTML=todo.map((x,i)=>{const c=timed.findIndex(y=>y.n===x.n);
+  return `<li><input type="checkbox" id="t${i}" aria-label="${esc(x.n)}を済みにする" data-n="${esc(x.n)}" ${done.includes(x.n)?'checked':''}><details data-n="${esc(x.n)}" ${open.includes(x.n)?'open':''}><summary><strong>${esc(x.q||x.todo.split('。')[0])}</strong><i class="${x.last?'due':''}" style="--c:${c<0?'transparent':COL[c]}">${when(x)}</i><small>${esc(x.n)}</small></summary><p>${esc(x.todo)}</p></details></li>`}).join('');
+ $('all').innerHTML=L.sort((x,y)=>x.b-y.b).map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.d)}<br>${x.daily?'毎週'+W[wd(k)]+'曜日':`${md(key(x.a))} ${hm(x.a)}〜${key(x.b)===key(x.a)?'':md(key(x.b))+' '}${hm(x.b)}`}</span></li>`).join('');
+ $('next').innerHTML=EVENTS.filter(x=>T(x.s)>=a+D&&!x.bg).sort((x,y)=>T(x.s)-T(y.s)).map(x=>{const q=x.s.slice(0,10);return `<li><time datetime="${x.s}">${md(q)}<small>${W[wd(q)]} ${hm(T(x.s))}</small></time><div><b>${esc(x.n)}</b><p>${esc(x.d)}</p></div></li>`}).join('')||'<li><span></span><p>次の予定は発表後に追加されます。</p></li>';
+ $('upd').textContent='イベント情報の最終確認：'+md(UPDATED)+'('+W[wd(UPDATED)]+')';
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k===key(Date.now())?null:b.dataset.k;draw()}});
+$('todo').addEventListener('change',()=>{const k=sel||key(Date.now());try{localStorage.setItem('pogo-'+k,JSON.stringify([...document.querySelectorAll('#todo input:checked')].map(x=>x.dataset.n)))}catch{}});
+const km=(p,q)=>{const R=Math.PI/180,x=(q[1]-p[1])*R*Math.cos((p[0]+q[0])/2*R),y=(q[0]-p[0])*R;return Math.hypot(x,y)*6371};
+const fmt=d=>d<10?'約'+d.toFixed(1)+'km':'約'+Math.round(d)+'km';
+function dist(p,label){
+ document.querySelectorAll('[data-km]').forEach(e=>e.textContent=fmt(km(p,NEAR[+e.dataset.km])));
+ const L=FAR.map(f=>[f,km(p,[f[1],f[2]])]).sort((a,b)=>a[1]-b[1]),mx=Math.max(...L.map(x=>x[1]));
+ $('far').innerHTML=L.map(([f,d])=>`<li><div class="r">${esc(f[0])}<span>${fmt(d)}</span></div><div class="bar" style="width:${Math.max(4,d/mx*100)}%"></div><p>${esc(f[3])}</p></li>`).join('');
+ $('locMsg').textContent=label+'からの直線距離です。';
+}
+$('spot').innerHTML=SPOTS.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('');
+let saved=null;try{saved=JSON.parse(localStorage.getItem('pogo-loc'))}catch{}
+const keep=(p,l)=>{try{localStorage.setItem('pogo-loc',JSON.stringify({p,l}))}catch{}};
+if(saved?.p){dist(saved.p,saved.l);const i=SPOTS.findIndex(x=>x[0]===saved.l);if(i>=0)$('spot').value=i}else dist([SPOTS[0][1],SPOTS[0][2]],SPOTS[0][0]);
+$('spot').addEventListener('change',e=>{const x=SPOTS[+e.target.value];dist([x[1],x[2]],x[0]);keep([x[1],x[2]],x[0])});
+$('coordBtn').addEventListener('click',()=>{
+ const m=$('coord').value.match(/(-?\d{1,2}\.\d+)\s*[,、，\s]\s*(-?\d{1,3}\.\d+)/);
+ if(!m||Math.abs(m[1])>90){$('locMsg').textContent='「35.69, 139.76」のような形の数字を貼り付けてください。';return}
+ const p=[+m[1],+m[2]],t=new Date(),l='貼り付けた現在地('+(t.getMonth()+1)+'/'+t.getDate()+' '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0')+')';dist(p,l);keep(p,l);$('coord').value=''});
+$('locBtn').addEventListener('click',()=>{
+ const fail=()=>{$('locMsg').textContent='位置情報を取得できませんでした。スマホの設定でブラウザの位置情報を許可するか、下の「Googleマップの現在地を使う」で座標を貼り付けてください。';document.querySelector('.paste').open=true};
+ if(!navigator.geolocation)return fail();
+ $('locMsg').textContent='現在地を取得しています…';
+ try{navigator.geolocation.getCurrentPosition(g=>{const p=[g.coords.latitude,g.coords.longitude],t=new Date(),l='現在地('+(t.getMonth()+1)+'/'+t.getDate()+' '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0')+'取得)';dist(p,l);keep(p,l)},fail,{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch{fail()}
+});
+function view(){const h=location.hash.slice(1),v=['today','coming','pokefuta'].includes(h)?h:'today';
+ document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==v);
+ document.querySelectorAll('nav a').forEach(x=>x.hash==='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',view);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+draw();view();setInterval(draw,6e4);
+}
+</script>
+</body></html>
