@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOこよみ</title>
 <meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインに、丸くかわいい文字と、押すと沈むおもちゃのようなボタンを合わせ、時計の形のダイヤルと、木の棚に置き物のように並ぶ生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -494,6 +495,7 @@ nav a:nth-child(4)[aria-current]{background:var(--mint);box-shadow:0 4px 0 #5564
 :root[data-season=summer]{--wall:light-dark(#eff6f1,#222823)}
 :root[data-season=autumn]{--wall:light-dark(#fbf1e4,#2d2520)}
 </style>
+<style id="always-light">/* いつも明るい色で表示（このブロックを消すと元に戻る） */:root,:root[data-theme=dark]{color-scheme:light!important}</style>
 <script>
 {
 /* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
