@@ -554,6 +554,20 @@ h2::before{color:#e07a55}
 #todo i::before{display:none}
 @media(max-width:699px){.dial .m{font-size:46px;transform:none}.dial .w{display:none}}
 </style>
+<style>
+/* かわいい吹き出し */
+.bub,.cv .say{--bc:#e07a55;background:#fffcf6;color:#2b2622;border:2.5px solid var(--bc);border-radius:24px;box-shadow:0 4px 0 color-mix(in srgb,var(--bc) 35%,transparent);padding:18px 16px 12px;font-weight:700;overflow:visible}
+.bub{bottom:104px;padding-top:16px}
+.bub b,.cv .say small:first-child{position:absolute;top:-13px;left:16px;display:inline-block;background:var(--bc);color:#fff!important;font-family:"Kiwi Maru",serif;font-weight:500;font-size:13px;line-height:1;padding:6px 12px;border-radius:999px;box-shadow:0 2px 0 #0000001f}
+.bub::after,.cv .say::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fffcf6;border:2.5px solid var(--bc);border-top-color:var(--bc);bottom:-20px;left:var(--ax,30px);margin:0}
+.bub::before,.cv .say::before{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#fffcf6;border:2.5px solid var(--bc);bottom:-34px;left:calc(var(--ax,30px) + 4px)}
+.cv .say::after{left:calc(50% - 9px);bottom:-20px}.cv .say::before{left:calc(50% - 6px);bottom:-34px}
+.cv .say{margin-bottom:22px}
+.cv .say em{color:var(--bc);font-style:normal}
+.bub.pop,.cover:not([hidden]) .say{animation:bpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.bub{transform-origin:20% 100%}.cv .say{transform-origin:50% 100%}
+</style>
 <script>
 {
 /* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
@@ -754,7 +768,7 @@ addEventListener('hashchange',view);document.addEventListener('visibilitychange'
  $('pals').innerHTML=pick.map(i=>[P[i],i]).map(([p,i])=>`<button type="button" data-i="${i}" aria-label="${p[0]}"><svg viewBox="0 0 60 60" aria-hidden="true">${stk(p[2])}</svg></button>`).join('');
  let tm;$('pals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[+b.dataset.i],t=document.querySelector('#todo strong')?.textContent,u=$('bub');
   const say=[t?`きょうは「${t}」をやろう！`:'きょうはのんびりお散歩しよう。',p[1],'ポケふたを見に行くなら「ポケふた」タブをチェック！'][(Math.random()*3)|0];
-  u.innerHTML=`<b>${esc(p[0])}</b>${esc(say)}`;u.hidden=false;u.style.setProperty('--ax',(b.offsetLeft+b.offsetWidth/2-4)+'px');clearTimeout(tm);tm=setTimeout(()=>u.hidden=true,4500)});
+  u.innerHTML=`<b>${esc(p[0])}</b>${esc(say)}`;u.style.setProperty('--bc',TY[+b.dataset.i][1]);u.hidden=false;u.classList.remove('pop');void u.offsetWidth;u.classList.add('pop');{const br=b.getBoundingClientRect(),hr=u.offsetParent.getBoundingClientRect();u.style.setProperty('--ax',Math.max(14,Math.min(u.offsetWidth-30,br.left+br.width/2-hr.left-u.offsetLeft-9))+'px')}clearTimeout(tm);tm=setTimeout(()=>u.hidden=true,4500)});
 }
 draw();view();
 {const now=Date.now(),k=key(now),FEST={'12-24':'クリスマスイブ','12-25':'メリークリスマス','12-31':'大みそか','01-01':'あけましておめでとう','01-02':'お正月','01-03':'お正月','02-03':'節分','02-14':'バレンタイン','03-03':'ひなまつり','05-05':'こどもの日','07-07':'七夕','10-31':'ハロウィン'};
@@ -765,7 +779,7 @@ draw();view();
  $('cvStreak').textContent=st>1?`${st}日つづけて見に来てくれてる！`:'今日もいい日になりますように。';
  $('cvDate').textContent=+k.slice(5,7)+'.'+ +k.slice(8,10);$('cvWk').textContent=W[wd(k)]+'曜日';
  const f=FEST[k.slice(5)];if(f){$('cvFest').textContent=f;$('cvFest').hidden=false}
- const pb=document.querySelector('#pals button');if(pb){$('cvPal').innerHTML=pb.innerHTML}
+ const pb=document.querySelector('#pals button');if(pb){$('cvPal').innerHTML=pb.innerHTML;$('cvSay').style.setProperty('--bc',['#6fc3ec','#a8672e','#4a9be8','#3fa34d','#e8622a','#3aa6dd','#b58be0'][+pb.dataset.i])}
  const L=dayItems(k).filter(x=>x.todo&&x.b>now).sort((x,y)=>(hot(y)-hot(x))||(y.last-x.last)||x.p-y.p),t=L[0];
  const nx=EVENTS.filter(x=>T(x.s)>=T(k+'T00:00')+D&&hot(x)).sort((x,y)=>T(x.s)-T(y.s))[0];
  const nm=pb?.getAttribute('aria-label')||'';
