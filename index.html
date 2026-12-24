@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ポケモンGO 今日やること</title>
-<meta name="description" content="ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<title>GOこよみ</title>
+<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="GO今日">
+<meta name="apple-mobile-web-app-title" content="GOこよみ">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
@@ -75,7 +75,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
  <div class="sky" id="csky" aria-hidden="true"></div>
  <svg class="ground" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C80 30 160 40 220 60S340 30 400 50V200H0Z" fill="var(--h2)"/><path d="M0 110C100 80 190 92 270 104S370 90 400 96V200H0Z" fill="var(--h1)"/></svg>
  <div class="cv">
-  <p class="brand">ポケモンGO 今日やること</p>
+  <p class="brand"><span class="logo big"><b>GO</b>こよみ</span></p>
   <p class="date" id="cvDate"></p>
   <p class="wk" id="cvWk"></p>
   <p class="fest" id="cvFest" hidden></p>
@@ -86,7 +86,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
   <button type="button" class="go" id="cvGo">今日の冒険へ</button>
  </div>
 </div>
-<nav aria-label="表示の切り替え"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>今日</a><a href="#coming"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>これから</a><a href="#pokefuta"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="9"/><circle cx="12" cy="12" r="4"/><path d="M3 12h5M16 12h5"/></svg>ポケふた</a></nav>
+<nav aria-label="表示の切り替え"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>今日</a><a href="#coming"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>これから</a><a href="#nakama"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><path d="M8 5l-1-3M16 5l1-3M10 16q2 1.5 4 0"/></svg>なかま</a><a href="#pokefuta"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="9"/><circle cx="12" cy="12" r="4"/><path d="M3 12h5M16 12h5"/></svg>ポケふた</a></nav>
 <div data-v="today">
 <header class="hero band">
  <div class="sky" id="sky" aria-hidden="true"></div>
@@ -102,7 +102,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
  <div class="in">
  <div class="top">
   <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="24時間ダイヤル。その日のイベント開催時間"></svg>
-  <div><h1 id="title" title="表紙を見る">今日やること</h1><p id="lead"></p></div>
+  <div><h1 id="title" title="表紙を見る"><span class="logo"><b>GO</b>こよみ</span><span class="sub">ポケモンGOの今日の予定帳</span></h1><p id="lead"></p></div>
  </div>
 </div></header>
 <div class="days-band"><div class="in"><div id="days" role="group" aria-label="日付を選ぶ"></div></div></div>
@@ -175,6 +175,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
  <p style="margin-top:16px"><a href="https://local.pokemon.jp/manhole/">全国の場所を公式サイト「ポケふた」で探す</a></p>
 </div></section>
 
+<section class="band" data-v="nakama"><div class="in"><h2>なかま図鑑</h2><p class="zk-lead">丘には毎日3匹ずつ遊びに来ます。今日いる子には印が付いています。</p><ul class="zukan" id="zukan"></ul><p><small>このページのために考えたオリジナルの生き物です。</small></p></div></section>
 <footer class="band next"><div class="in"><p id="upd"></p>
 <p><small>時刻は日本時間です。予定が急に変わることもあるので、ゲームの「今日」画面もあわせて見てください。ファンが作った非公式のページです。</small></p>
 <p><small>情報元：<a href="https://pokemongo.com/ja/news/new-years-2027">Pokémon GO公式</a>、<a href="https://pokemongo.gamewith.jp/article/show/590093">GameWith(12月)</a>、<a href="https://pokemongo.gamewith.jp/article/show/595620">GameWith(1月)</a>、<a href="https://9db.jp/pokemongo/data/26946">9db</a>、<a href="https://pokemongohub.net/post/event/this-week-in-pokemon-go-december-21-27-2026/">Pokémon GO Hub</a>、<a href="https://doctorpokegogo.com/pokemon-go-weekly-december-21-27-2026/">ポケごご</a>、<a href="https://pokefuta.com/manhole/172">pokefuta.com</a>、<a href="https://ogurigo.jp/pokemon-manholes-across-japan/">ogurigo</a></small></p>
@@ -242,6 +243,24 @@ footer.next{padding-bottom:40px}
 .bub::after{content:"";position:absolute;left:var(--ax,24px);bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
 .bub b{display:block;font-size:12px;color:#0a8f9c}
 .scarf,.flower{display:none}:root[data-season=winter] .scarf{display:inline}:root[data-season=spring] .flower{display:inline}
+</style>
+<style>
+.logo{display:inline-flex;align-items:center;gap:6px;font-family:"Dela Gothic One",sans-serif;font-size:clamp(34px,8vw,48px);line-height:1;color:#fff;text-shadow:0 3px 0 #0003;letter-spacing:.02em}
+.logo b{font-weight:400;font-size:.72em;background:var(--yel);color:#14263a;border-radius:.5em;padding:.18em .32em .14em;text-shadow:none;box-shadow:0 3px 0 #c79b00;transform:rotate(-6deg)}
+.logo.big{font-size:44px}
+h1 .sub{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:13px;letter-spacing:.04em;margin-top:8px;opacity:.95}
+.cv .brand{margin-top:2px;opacity:1}
+nav{grid-template-columns:repeat(4,1fr)}nav a{font-size:13px}
+.zk-lead{margin-bottom:16px;color:var(--sub)}
+.zukan{display:grid;gap:12px;margin-bottom:16px}@media(min-width:700px){.zukan{grid-template-columns:1fr 1fr}}
+.zukan li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
+.zukan li.today{outline:3px solid var(--yel)}
+.zi{background:linear-gradient(var(--sk1),var(--sk2));border-radius:16px;aspect-ratio:1;display:grid;place-items:center}
+.zi svg{width:80%;height:80%;overflow:visible}
+.zn{font-weight:800;font-size:18px;line-height:1.3}
+.zn .now{margin-left:8px;font-size:12px;background:var(--yel);color:#14263a;border-radius:8px;padding:1px 7px;vertical-align:2px}
+.zt{display:inline-block;margin:4px 0;font-size:12px;font-weight:800;color:#fff;background:var(--t);border-radius:8px;padding:1px 9px}
+.zd{font-size:14px;color:var(--sub);line-height:1.55}
 </style>
 <script>
 {
@@ -324,7 +343,7 @@ const STAR='<span class="star"><svg viewBox="0 0 24 24" aria-hidden="true"><path
 function draw(){
  const now=Date.now(),today=key(now),k=sel||today,a=T(k+'T00:00'),is=k===today,L=dayItems(k);
  const timed=L.filter(x=>x.part&&!x.bg).sort((x,y)=>(x.p||9)-(y.p||9)).slice(0,6).sort((x,y)=>x.b-y.b);
- $('title').textContent=is?'今日やること':md(k)+'('+W[wd(k)]+')';
+ $('title').querySelector('.sub').textContent=is?'ポケモンGOの今日の予定帳':md(k)+'('+W[wd(k)]+')の予定';
  const todo=L.filter(x=>x.todo&&!(is&&x.b<=now)).sort((x,y)=>(y.last-x.last)||x.p-y.p);
  const top=todo.find(hot)||todo[0],hr=new Date().getHours(),hi=hr<4?'夜ふかしさん、':hr<11?'おはよう！':hr<18?'こんにちは！':'こんばんは！';
  $('lead').textContent=!todo.length?(is?'今日の分はぜんぶ終わり。おつかれさま！':'この日の予定はまだ入っていません。'):(is?hi:'')+`今日の目玉は「${top.n}」。`;
@@ -373,7 +392,7 @@ $('locBtn').addEventListener('click',()=>{
  $('locMsg').textContent='現在地を取得しています…';
  try{navigator.geolocation.getCurrentPosition(g=>{const p=[g.coords.latitude,g.coords.longitude],t=new Date(),l='現在地('+(t.getMonth()+1)+'/'+t.getDate()+' '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0')+'取得)';dist(p,l);keep(p,l)},fail,{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch{fail()}
 });
-function view(){const h=location.hash.slice(1),v=['today','coming','pokefuta'].includes(h)?h:'today';
+function view(){const h=location.hash.slice(1),v=["today","coming","nakama","pokefuta"].includes(h)?h:'today';
  document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==v);
  document.querySelectorAll('nav a').forEach(x=>x.hash==='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',view);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
@@ -397,6 +416,8 @@ addEventListener('hashchange',view);document.addEventListener('visibilitychange'
 ['しずくらげ','みずタイプ。雨の日になると、どこからともなく集まってくる。',`<ellipse cx="30" cy="58" rx="12" ry="2.6" fill="#0002"/><path d="M22 47q-2 6 1 9M27 48q-1 6 1 8M33 48q1 6-1 8M38 47q2 6-1 9" stroke="#3aa6dd" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M30 10C38 22 46 30 46 38A16 13 0 0 1 14 38C14 30 22 22 30 10Z" fill="#5ec8f2"/><path d="M14 40A16 10 0 0 0 46 40Q30 50 14 40Z" fill="#3aa6dd"/><ellipse cx="23" cy="26" rx="3" ry="5" transform="rotate(25 23 26)" fill="#fff" opacity=".7"/><circle cx="25" cy="36" r="2.4" fill="#14263a"/><circle cx="35" cy="36" r="2.4" fill="#14263a"/><circle cx="25.8" cy="35.2" r=".8" fill="#fff"/><circle cx="35.8" cy="35.2" r=".8" fill="#fff"/><path d="M28 40q2 1.8 4 0" stroke="#14263a" stroke-width="1.5" fill="none" stroke-linecap="round"/><g class="scarf"><path d="M17 41q13 5 26 0l1 3q-14 5-28 0z" fill="#ffcb05"/></g>`],
 ['わたぐもん','空からふわっと降りてきた雲の子。なでると星がひとつ光る。',`<ellipse cx="30" cy="57" rx="15" ry="3" fill="#0002"/><path d="M30 8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#ffcb05"/><g fill="#fbf7ff"><circle cx="20" cy="36" r="11"/><circle cx="40" cy="36" r="11"/><circle cx="30" cy="30" r="12"/><circle cx="14" cy="44" r="8"/><circle cx="46" cy="44" r="8"/><rect x="14" y="36" width="32" height="16" rx="8"/></g><path d="M12 48q18 8 36 0q-2 6-18 6t-18-6z" fill="#e4dcf5"/><circle cx="24" cy="38" r="2.4" fill="#14263a"/><circle cx="36" cy="38" r="2.4" fill="#14263a"/><circle cx="24.8" cy="37.2" r=".8" fill="#fff"/><circle cx="36.8" cy="37.2" r=".8" fill="#fff"/><ellipse cx="18.5" cy="43" rx="3.2" ry="1.9" fill="#ffb3d4"/><ellipse cx="41.5" cy="43" rx="3.2" ry="1.9" fill="#ffb3d4"/><path d="M27.5 42.5q2.5 2.4 5 0" stroke="#14263a" stroke-width="1.5" fill="none" stroke-linecap="round"/>`]];
  const G=[[3,4,5],[6,0,2],[1,6,3]],pick=G[Math.floor((Date.now()+324e5)/864e5)%3];
+ const TY=[['こおり','#6fc3ec','雪だるまを見ると仲間だと思ってついていく。'],['もり','#a8672e','坂道を見つけると、つい転がりたくなる。'],['ひこう','#4a9be8','すずの音で天気が分かるらしい。'],['くさ','#3fa34d','葉っぱが元気だと、その日は晴れる。'],['ほのお','#e8622a','冬はみんなが寄ってくるので、ちょっと得意げ。'],['みず','#3aa6dd','水たまりの数をかぞえるのが日課。'],['ゆめ','#b58be0','夜になると、星がちょっと明るくなる。']];
+ $('zukan').innerHTML=P.map((p,i)=>`<li class="${pick.includes(i)?'today':''}"><div class="zi"><svg viewBox="0 0 60 60" aria-hidden="true">${p[2]}</svg></div><div><p class="zn">No.${String(i+1).padStart(3,'0')} ${esc(p[0])}${pick.includes(i)?'<span class="now">今日いる</span>':''}</p><p class="zt" style="--t:${TY[i][1]}">${TY[i][0]}</p><p class="zd">${esc(p[1].replace(/^.+?タイプ。/,''))}${TY[i][2]}</p></div></li>`).join('');
  $('pals').innerHTML=pick.map(i=>[P[i],i]).map(([p,i])=>`<button type="button" data-i="${i}" aria-label="${p[0]}"><svg viewBox="0 0 60 60" aria-hidden="true">${p[2]}</svg></button>`).join('');
  let tm;$('pals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[+b.dataset.i],t=document.querySelector('#todo strong')?.textContent,u=$('bub');
   const say=[t?`きょうは「${t}」をやろう！`:'きょうはのんびりお散歩しよう。',p[1],'ポケふたを見に行くなら「ポケふた」タブをチェック！'][(Math.random()*3)|0];

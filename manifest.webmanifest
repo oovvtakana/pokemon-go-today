@@ -1,1 +1,1 @@
-{"name":"ポケモンGO 今日やること","short_name":"GO今日","start_url":"./","display":"standalone","background_color":"#0a5a68","theme_color":"#0a5a68","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{"name":"GOこよみ","short_name":"GOこよみ","start_url":"./","display":"standalone","background_color":"#2b7fd0","theme_color":"#2b7fd0","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
