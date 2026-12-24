@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOこよみ</title>
 <meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインに、丸くかわいい文字と、押すと沈むおもちゃのようなボタンを合わせ、季節の景色が見える窓（冬は雪、春は桜の花びら、秋は落ち葉が舞い、夜は星空になる）と窓辺の日付カレンダーと、木の棚の上を歩きまわる生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
-<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -498,7 +497,6 @@ nav a:nth-child(4)[aria-current]{background:var(--mint);box-shadow:0 4px 0 #5564
 :root[data-season=summer]{--wall:light-dark(#eff6f1,#222823)}
 :root[data-season=autumn]{--wall:light-dark(#fbf1e4,#2d2520)}
 </style>
-<style id="always-light">/* いつも明るい色で表示（このブロックを消すと元に戻る） */:root,:root[data-theme=dark]{color-scheme:light!important}</style>
 <style>
 /* ===== おもちゃ屋さん ふやし ===== */
 .zr .now{background:#ffcb05!important;color:#2b2622!important;border:0!important;font-weight:700!important}
@@ -578,6 +576,12 @@ h2::before{color:#e07a55}
 #todo summary i.due{background:#e07a55!important;color:#fff!important;box-shadow:0 3px 0 #8f4429}
 #todo summary small{grid-column:auto}
 #todo strong{font-size:19px}
+</style>
+<style>
+/* ダークモード：夜のお店 */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero,:root:not([data-theme=light]) .cover{background:radial-gradient(circle at 78% 30%,#f3c78a2e,transparent 45%),var(--wall)}}
+:root[data-theme=dark] .hero,:root[data-theme=dark] .cover{background:radial-gradient(circle at 78% 30%,#f3c78a2e,transparent 45%),var(--wall)}
+.cv .stamps span{color:var(--sub)}
 </style>
 <script>
 {
