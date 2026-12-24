@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOこよみ</title>
-<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。紙とインクの絵本のような落ち着いた配色で、生き物はステッカー風。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。ドット柄の空と、ずらした色の影で飾ったポップなポスター風のデザインで、生き物はステッカー風。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -314,6 +314,51 @@ nav a{color:var(--bg);opacity:.75}nav a[aria-current]{background:var(--yel);colo
 .cv .go{background:var(--ink);color:var(--bg);box-shadow:none}
 .zk-lead{color:var(--sub)}
 </style>
+<style>
+/* ===== ポップ ===== */
+:root{--bg:light-dark(#fff8ec,#121827);--card:light-dark(#fff,#1b2335);--edge:light-dark(#1d2433,#e9e4da);--red:#f0412a;--yel:#ffc629;--pink:#ff5d8f;--blue:#2f5bd8;--mint:#17b890;
+ --sk1:light-dark(#2f5bd8,#1b2a6b);--h2:light-dark(#a9dcff,#5c74c4);--h1:var(--bg);--tr:light-dark(#0f9a74,#2f8d74)}
+:root[data-season=spring]{--sk1:light-dark(#ff6f9c,#5a2350);--h2:light-dark(#b6ec7e,#4f8a4a);--tr:light-dark(#ffd1e0,#c46a8d)}
+:root[data-season=summer]{--sk1:light-dark(#0fa3e6,#0c3460);--h2:light-dark(#7fe08a,#2f7a4a);--tr:light-dark(#0b8a4f,#226a40)}
+:root[data-season=autumn]{--sk1:light-dark(#ff7a2f,#5a2a24);--h2:light-dark(#ffd15c,#8a6a2a);--tr:light-dark(#c8321f,#9b3a20)}
+.hero,.cover,.zi{background:radial-gradient(#ffffff2e 1.6px,transparent 2.2px) 0 0/16px 16px,var(--sk1)}
+.hero,.hero h1,#lead{color:#fff}
+.logo{color:#fff;text-shadow:3px 3px 0 #1d2433}
+.logo b{border:2.5px solid #1d2433;box-shadow:3px 3px 0 #1d2433}
+#lead{font-weight:700;text-shadow:2px 2px 0 #1d243366}
+h2{display:inline-block;background:linear-gradient(transparent 62%,var(--yel) 62%,var(--yel) 92%,transparent 92%);padding:0 4px;margin-left:-4px}
+#days button{border:2px solid var(--edge);background:var(--card)}
+#days [aria-pressed=true]{background:var(--red);color:#fff;border-color:#1d2433;box-shadow:3px 3px 0 #1d2433}
+#todo li,#more,.zukan li,#next li.hot{border:2px solid var(--edge);border-radius:16px}
+#todo li:nth-child(4n+1){box-shadow:5px 5px 0 var(--pink)}#todo li:nth-child(4n+2){box-shadow:5px 5px 0 var(--blue)}#todo li:nth-child(4n+3){box-shadow:5px 5px 0 var(--yel)}#todo li:nth-child(4n){box-shadow:5px 5px 0 var(--mint)}
+#todo{gap:14px;padding-right:5px}
+#todo input{border:2.5px solid var(--edge)}
+#todo input:checked{background:var(--mint)}
+#todo i.due{background:var(--red);color:#fff;border-color:#1d2433}
+#next li.hot{box-shadow:5px 5px 0 var(--pink);margin-right:5px}
+#next time{color:var(--red)}
+.star{background:var(--yel);border:2px solid #1d2433}
+.futa article{background:radial-gradient(#ffffff26 1.6px,transparent 2.2px) 0 0/16px 16px,var(--blue);color:#fff;border:2px solid #1d2433;box-shadow:5px 5px 0 var(--yel)}
+.btn,#locBtn{border:2px solid #1d2433;box-shadow:3px 3px 0 #1d2433}
+#far .bar{background:linear-gradient(90deg,var(--yel),var(--pink))}
+nav{background:#1d2433;border:2px solid #1d2433}
+nav a{color:#fff;opacity:.8}
+nav a[aria-current]{opacity:1;color:#fff}
+nav a:nth-child(1)[aria-current]{background:var(--red)}nav a:nth-child(2)[aria-current]{background:var(--blue)}nav a:nth-child(3)[aria-current]{background:var(--pink)}nav a:nth-child(4)[aria-current]{background:var(--mint)}
+.zukan li{box-shadow:5px 5px 0 var(--t);margin-right:5px}
+.zukan li.today{box-shadow:5px 5px 0 var(--t),0 0 0 3px var(--yel)}
+.zi{background:radial-gradient(#ffffff40 1.6px,transparent 2.2px) 0 0/10px 10px,var(--t);border:2px solid #1d2433;border-radius:14px}
+.zt{border:1.5px solid #1d2433}
+.bub{border:2px solid #1d2433;box-shadow:4px 4px 0 var(--pink)}
+.cover,.cv .date,.cv .wk{color:#fff}
+.cv .date{text-shadow:5px 5px 0 #1d2433}
+.cv .fest{background:var(--pink);color:#fff;border:2px solid #1d2433;box-shadow:3px 3px 0 #1d2433}
+.cv .say{border:2px solid #1d2433;box-shadow:5px 5px 0 var(--yel)}
+.cv .stamps span{border:2px solid var(--edge);background:var(--card);color:var(--ink)}
+.cv .stamps span.on{background:var(--yel);color:#1d2433;border-color:#1d2433}
+.cv .go{background:var(--red);color:#fff;border:2px solid #1d2433;box-shadow:4px 4px 0 #1d2433}
+.cv .streak{color:var(--ink)}
+</style>
 <script>
 {
 /* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
@@ -470,7 +515,7 @@ addEventListener('hashchange',view);document.addEventListener('visibilitychange'
 ['わたぐもん','空からふわっと降りてきた雲の子。なでると星がひとつ光る。',`<ellipse cx="30" cy="57" rx="15" ry="3" fill="#0002"/><path d="M30 8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#ffcb05"/><g fill="#fbf7ff"><circle cx="20" cy="36" r="11"/><circle cx="40" cy="36" r="11"/><circle cx="30" cy="30" r="12"/><circle cx="14" cy="44" r="8"/><circle cx="46" cy="44" r="8"/><rect x="14" y="36" width="32" height="16" rx="8"/></g><path d="M12 48q18 8 36 0q-2 6-18 6t-18-6z" fill="#e4dcf5"/><circle cx="24" cy="38" r="2.4" fill="#14263a"/><circle cx="36" cy="38" r="2.4" fill="#14263a"/><circle cx="24.8" cy="37.2" r=".8" fill="#fff"/><circle cx="36.8" cy="37.2" r=".8" fill="#fff"/><ellipse cx="18.5" cy="43" rx="3.2" ry="1.9" fill="#ffb3d4"/><ellipse cx="41.5" cy="43" rx="3.2" ry="1.9" fill="#ffb3d4"/><path d="M27.5 42.5q2.5 2.4 5 0" stroke="#14263a" stroke-width="1.5" fill="none" stroke-linecap="round"/>`]];
  const G=[[3,4,5],[6,0,2],[1,6,3]],pick=G[Math.floor((Date.now()+324e5)/864e5)%3];
  const TY=[['こおり','#6fc3ec','雪だるまを見ると仲間だと思ってついていく。'],['もり','#a8672e','坂道を見つけると、つい転がりたくなる。'],['ひこう','#4a9be8','すずの音で天気が分かるらしい。'],['くさ','#3fa34d','葉っぱが元気だと、その日は晴れる。'],['ほのお','#e8622a','冬はみんなが寄ってくるので、ちょっと得意げ。'],['みず','#3aa6dd','水たまりの数をかぞえるのが日課。'],['ゆめ','#b58be0','夜になると、星がちょっと明るくなる。']];
- $('zukan').innerHTML=P.map((p,i)=>`<li class="${pick.includes(i)?'today':''}"><div class="zi"><svg viewBox="0 0 60 60" aria-hidden="true">${stk(p[2])}</svg></div><div><p class="zn">No.${String(i+1).padStart(3,'0')} ${esc(p[0])}</p><p class="zr"><span class="zt" style="--t:${TY[i][1]}">${TY[i][0]}</span>${pick.includes(i)?'<span class="now">今日いる</span>':''}</p><p class="zd">${esc(p[1].replace(/^.+?タイプ。/,''))}${TY[i][2]}</p></div></li>`).join('');
+ $('zukan').innerHTML=P.map((p,i)=>`<li class="${pick.includes(i)?'today':''}" style="--t:${TY[i][1]}"><div class="zi"><svg viewBox="0 0 60 60" aria-hidden="true">${stk(p[2])}</svg></div><div><p class="zn">No.${String(i+1).padStart(3,'0')} ${esc(p[0])}</p><p class="zr"><span class="zt" style="--t:${TY[i][1]}">${TY[i][0]}</span>${pick.includes(i)?'<span class="now">今日いる</span>':''}</p><p class="zd">${esc(p[1].replace(/^.+?タイプ。/,''))}${TY[i][2]}</p></div></li>`).join('');
  $('pals').innerHTML=pick.map(i=>[P[i],i]).map(([p,i])=>`<button type="button" data-i="${i}" aria-label="${p[0]}"><svg viewBox="0 0 60 60" aria-hidden="true">${stk(p[2])}</svg></button>`).join('');
  let tm;$('pals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[+b.dataset.i],t=document.querySelector('#todo strong')?.textContent,u=$('bub');
   const say=[t?`きょうは「${t}」をやろう！`:'きょうはのんびりお散歩しよう。',p[1],'ポケふたを見に行くなら「ポケふた」タブをチェック！'][(Math.random()*3)|0];
