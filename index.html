@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ポケモンGO 今日やること</title>
-<meta name="description" content="ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="description" content="ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -42,6 +42,50 @@ nav a{display:grid;place-items:center;min-height:56px;text-decoration:none;font-
 nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
 [hidden]{display:none!important}
 </style>
+<style>
+.cover{position:fixed;inset:0;z-index:20;overflow:hidden;background:linear-gradient(var(--sk1),var(--sk2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:max(28px,env(safe-area-inset-top,0px)) 20px 0}
+.cover .sky{z-index:0}
+.cover .ground{position:absolute;inset:auto 0 0;height:42%;width:100%;z-index:0}
+.cv{position:relative;z-index:2;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;height:100%}
+.cv .brand{font-weight:800;font-size:14px;letter-spacing:.04em;opacity:.92;margin-top:6px}
+.cv .date{font-family:"Dela Gothic One",sans-serif;font-size:clamp(64px,22vw,96px);line-height:1;margin-top:18px;text-shadow:0 4px 0 #0002}
+.cv .wk{font-weight:800;font-size:18px;margin-top:6px}
+.cv .fest{display:inline-block;margin-top:12px;background:#fff;color:var(--red);font-weight:800;border-radius:20px;padding:4px 14px;font-size:15px;box-shadow:0 3px 0 #0002}
+.cv .say{position:relative;margin-top:auto;background:#fff;color:#14263a;border-radius:20px;padding:12px 16px;font-weight:800;line-height:1.5;font-size:16px;box-shadow:0 4px 0 #0002;max-width:330px}
+.cv .say::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}
+.cv .say small{display:block;color:#0a8f9c;font-size:12px}
+.cv .say em{font-style:normal;color:var(--red)}
+.cv .pal{width:132px;height:132px;margin-top:14px;animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.cv .pal svg{width:100%;height:100%;overflow:visible}
+.cv .stamps{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.cv .stamps span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:light-dark(#dfe8f0,#ffffff22);color:light-dark(#53657a,#fff)}
+.cv .stamps span.on{background:var(--yel);color:#14263a}
+.cv .streak{font-size:14px;font-weight:800;color:#14263a;margin-top:6px}
+:root[data-theme=dark] .cv .streak{color:#eef4fb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cv .streak{color:#eef4fb}}
+.cv .go{margin:16px 0 max(26px,env(safe-area-inset-bottom,0px));min-height:56px;width:min(100%,320px);border:0;border-radius:28px;background:var(--red);color:#fff;font:inherit;font-size:18px;font-weight:800;box-shadow:0 5px 0 #9e2306;cursor:pointer}
+.cover.out{animation:cvout .35s ease-in forwards}@keyframes cvout{to{opacity:0;transform:translateY(-24px)}}
+#title{cursor:pointer}
+.star{display:inline-flex;align-items:center;gap:3px;background:var(--yel);color:#14263a;font-size:12px;font-weight:800;border-radius:8px;padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.star svg{width:12px;height:12px}
+#next li.hot{background:var(--card);border-radius:18px;padding:12px;margin-block:6px;border:2px solid var(--yel);box-shadow:0 3px 0 #c79b00}
+#next li.note{display:block;font-size:14px;color:var(--sub);border:0;padding:0 0 6px}
+</style>
+<div class="cover" id="cover" hidden>
+ <div class="sky" id="csky" aria-hidden="true"></div>
+ <svg class="ground" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C80 30 160 40 220 60S340 30 400 50V200H0Z" fill="var(--h2)"/><path d="M0 110C100 80 190 92 270 104S370 90 400 96V200H0Z" fill="var(--h1)"/></svg>
+ <div class="cv">
+  <p class="brand">ポケモンGO 今日やること</p>
+  <p class="date" id="cvDate"></p>
+  <p class="wk" id="cvWk"></p>
+  <p class="fest" id="cvFest" hidden></p>
+  <p class="say" id="cvSay"></p>
+  <div class="pal" id="cvPal" aria-hidden="true"></div>
+  <div class="stamps" id="cvSt" aria-label="今週ひらいた日"></div>
+  <p class="streak" id="cvStreak"></p>
+  <button type="button" class="go" id="cvGo">今日の冒険へ</button>
+ </div>
+</div>
 <nav aria-label="表示の切り替え"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>今日</a><a href="#coming"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>これから</a><a href="#pokefuta"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="9"/><circle cx="12" cy="12" r="4"/><path d="M3 12h5M16 12h5"/></svg>ポケふた</a></nav>
 <div data-v="today">
 <header class="hero band">
@@ -58,7 +102,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
  <div class="in">
  <div class="top">
   <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="24時間ダイヤル。その日のイベント開催時間"></svg>
-  <div><h1 id="title">今日やること</h1><p id="lead"></p></div>
+  <div><h1 id="title" title="表紙を見る">今日やること</h1><p id="lead"></p></div>
  </div>
 </div></header>
 <div class="days-band"><div class="in"><div id="days" role="group" aria-label="日付を選ぶ"></div></div></div>
@@ -82,7 +126,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
 #all li{padding:11px 0;border-bottom:1px solid var(--line)}#all b{font-weight:800;display:block;line-height:1.4}#all span{font-size:14px;color:var(--sub)}
 </style>
 <section class="band do"><div class="in"><ul id="todo"></ul>
-<p style="margin:10px 0 14px"><small>名前をタップすると、くわしいやり方が開きます。</small></p>
+<p style="margin:10px 0 14px"><small>タップするとやり方が開きます。終わったら左の丸にチェック。</small></p>
 <details id="more"><summary>開催中のイベントをすべて見る</summary><ul id="all"></ul></details>
 </div></section>
 </div>
@@ -94,7 +138,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
 #next time{font-weight:800;font-size:20px;line-height:1.25}#next time small{display:block}
 #next b{font-weight:800;line-height:1.4;display:block}#next p{font-size:14px;color:var(--sub)}
 </style>
-<section class="band next" data-v="coming"><div class="in"><h2>これから始まるもの</h2><ol id="next"></ol></div></section>
+<section class="band next" data-v="coming"><div class="in"><h2>これからの予定</h2><ol id="next"></ol></div></section>
 
 <style>
 .futa{display:grid;gap:18px;margin:18px 0 30px}@media(min-width:700px){.futa{grid-template-columns:1fr 1fr}}
@@ -132,7 +176,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
 </div></section>
 
 <footer class="band next"><div class="in"><p id="upd"></p>
-<p><small>時刻は日本時間。日付が変わると表示も切り替わります。予定は変更されることがあるので、ゲーム内の「今日」画面も確認してください。個人用の非公式ページです。</small></p>
+<p><small>時刻は日本時間です。予定が急に変わることもあるので、ゲームの「今日」画面もあわせて見てください。ファンが作った非公式のページです。</small></p>
 <p><small>情報元：<a href="https://pokemongo.com/ja/news/new-years-2027">Pokémon GO公式</a>、<a href="https://pokemongo.gamewith.jp/article/show/590093">GameWith(12月)</a>、<a href="https://pokemongo.gamewith.jp/article/show/595620">GameWith(1月)</a>、<a href="https://9db.jp/pokemongo/data/26946">9db</a>、<a href="https://pokemongohub.net/post/event/this-week-in-pokemon-go-december-21-27-2026/">Pokémon GO Hub</a>、<a href="https://doctorpokegogo.com/pokemon-go-weekly-december-21-27-2026/">ポケごご</a>、<a href="https://pokefuta.com/manhole/172">pokefuta.com</a>、<a href="https://ogurigo.jp/pokemon-manholes-across-japan/">ogurigo</a></small></p>
 </div></footer>
 
@@ -275,12 +319,15 @@ function dayItems(k){
 }
 function arc(r,h1,h2){const P=h=>{const g=h/24*2*Math.PI-Math.PI/2;return (200+r*Math.cos(g)).toFixed(1)+' '+(200+r*Math.sin(g)).toFixed(1)};
  return `M${P(h1)}A${r} ${r} 0 ${h2-h1>12?1:0} 1 ${P(h2)}`}
+const hot=x=>!!x.hot||/コミュニティ・デイ|ふかの日|スーパーメガレイド|初登場/.test(x.n+x.d);
+const STAR='<span class="star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z" fill="#e3350d"/></svg>注目</span>';
 function draw(){
  const now=Date.now(),today=key(now),k=sel||today,a=T(k+'T00:00'),is=k===today,L=dayItems(k);
  const timed=L.filter(x=>x.part&&!x.bg).sort((x,y)=>(x.p||9)-(y.p||9)).slice(0,6).sort((x,y)=>x.b-y.b);
  $('title').textContent=is?'今日やること':md(k)+'('+W[wd(k)]+')';
  const todo=L.filter(x=>x.todo&&!(is&&x.b<=now)).sort((x,y)=>(y.last-x.last)||x.p-y.p);
- $('lead').textContent=todo.length?`${todo.length}つあります。まずは「${todo[0].n}」から。`:is?'今日の分は終わりました。':'この日の予定はまだ登録されていません。';
+ const top=todo.find(hot)||todo[0],hr=new Date().getHours(),hi=hr<4?'夜ふかしさん、':hr<11?'おはよう！':hr<18?'こんにちは！':'こんばんは！';
+ $('lead').textContent=!todo.length?(is?'今日の分はぜんぶ終わり。おつかれさま！':'この日の予定はまだ入っていません。'):(is?hi:'')+`今日の目玉は「${top.n}」。`;
  let g=`<circle cx="200" cy="206" r="192" fill="#042f38"/><circle cx="200" cy="200" r="192" fill="#5d6d73"/><circle cx="200" cy="200" r="186" fill="#3b4a50"/>`;
  for(let h=0;h<24;h++){const q=h/24*2*Math.PI-Math.PI/2,c=Math.cos(q),s=Math.sin(q);
   g+=h%6?`<circle cx="${200+176*c}" cy="${200+176*s}" r="${h%3?3:5}" fill="#8b9ca2"/>`:`<text x="${200+174*c}" y="${206+174*s}" class="h" text-anchor="middle" font-size="17" fill="#fff">${h}</text>`}
@@ -296,9 +343,9 @@ function draw(){
  const done=load(k),open=[...document.querySelectorAll('#todo details[open]')].map(x=>x.dataset.n);
  const when=x=>x.a>a&&!(is&&now>=x.a)?hm(x.a)+'から':x.b<a+D-6e5?hm(x.b)+'まで':x.daily?'1日中':md(key(x.b))+(x.b-T(key(x.b)+'T00:00')<432e5?' '+hm(x.b):'')+'まで';
  $('todo').innerHTML=todo.map((x,i)=>{const c=timed.findIndex(y=>y.n===x.n);
-  return `<li><input type="checkbox" id="t${i}" aria-label="${esc(x.n)}を済みにする" data-n="${esc(x.n)}" ${done.includes(x.n)?'checked':''}><details data-n="${esc(x.n)}" ${open.includes(x.n)?'open':''}><summary><strong>${esc(x.q||x.todo.split('。')[0])}</strong><i class="${x.last?'due':''}" style="--c:${c<0?'transparent':COL[c]}">${when(x)}</i><small>${esc(x.n)}</small></summary><p>${esc(x.todo)}</p></details></li>`}).join('');
+  return `<li><input type="checkbox" id="t${i}" aria-label="${esc(x.n)}を済みにする" data-n="${esc(x.n)}" ${done.includes(x.n)?'checked':''}><details data-n="${esc(x.n)}" ${open.includes(x.n)?'open':''}><summary><strong>${hot(x)?STAR:''}${esc(x.q||x.todo.split('。')[0])}</strong><i class="${x.last?'due':''}" style="--c:${c<0?'transparent':COL[c]}">${when(x)}</i><small>${esc(x.n)}</small></summary><p>${esc(x.todo)}</p></details></li>`}).join('');
  $('all').innerHTML=L.sort((x,y)=>x.b-y.b).map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.d)}<br>${x.daily?'毎週'+W[wd(k)]+'曜日':`${md(key(x.a))} ${hm(x.a)}〜${key(x.b)===key(x.a)?'':md(key(x.b))+' '}${hm(x.b)}`}</span></li>`).join('');
- $('next').innerHTML=EVENTS.filter(x=>T(x.s)>=a+D&&!x.bg).sort((x,y)=>T(x.s)-T(y.s)).map(x=>{const q=x.s.slice(0,10);return `<li><time datetime="${x.s}">${md(q)}<small>${W[wd(q)]} ${hm(T(x.s))}</small></time><div><b>${esc(x.n)}</b><p>${esc(x.d)}</p></div></li>`}).join('')||'<li><span></span><p>次の予定は発表後に追加されます。</p></li>';
+ $('next').innerHTML='<li class="note">'+STAR+'のついたものは、見逃したくない注目イベントです。</li>'+EVENTS.filter(x=>T(x.s)>=a+D&&!x.bg).sort((x,y)=>T(x.s)-T(y.s)).map(x=>{const q=x.s.slice(0,10);return `<li class="${hot(x)?'hot':''}"><time datetime="${x.s}">${md(q)}<small>${W[wd(q)]} ${hm(T(x.s))}</small></time><div><b>${hot(x)?STAR:''}${esc(x.n)}</b><p>${esc(x.d)}</p></div></li>`}).join('')||'<li><span></span><p>次の予定は発表後に追加されます。</p></li>';
  $('upd').textContent='イベント情報の最終確認：'+md(UPDATED)+'('+W[wd(UPDATED)]+')';
 }
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k===key(Date.now())?null:b.dataset.k;draw()}});
@@ -355,7 +402,27 @@ addEventListener('hashchange',view);document.addEventListener('visibilitychange'
   const say=[t?`きょうは「${t}」をやろう！`:'きょうはのんびりお散歩しよう。',p[1],'ポケふたを見に行くなら「ポケふた」タブをチェック！'][(Math.random()*3)|0];
   u.innerHTML=`<b>${esc(p[0])}</b>${esc(say)}`;u.hidden=false;u.style.setProperty('--ax',(b.offsetLeft+b.offsetWidth/2-4)+'px');clearTimeout(tm);tm=setTimeout(()=>u.hidden=true,4500)});
 }
-draw();view();setInterval(draw,6e4);
+draw();view();
+{const now=Date.now(),k=key(now),FEST={'12-24':'クリスマスイブ','12-25':'メリークリスマス','12-31':'大みそか','01-01':'あけましておめでとう','01-02':'お正月','01-03':'お正月','02-03':'節分','02-14':'バレンタイン','03-03':'ひなまつり','05-05':'こどもの日','07-07':'七夕','10-31':'ハロウィン'};
+ let vis=[];try{vis=JSON.parse(localStorage.getItem('pogo-visits'))||[]}catch{}
+ if(!vis.includes(k))vis.push(k);vis=vis.slice(-60);try{localStorage.setItem('pogo-visits',JSON.stringify(vis))}catch{}
+ let st=0;while(vis.includes(key(now-st*D)))st++;
+ const sun=now-wd(k)*D;$('cvSt').innerHTML=[...Array(7)].map((_,i)=>{const q=key(sun+i*D);return `<span class="${vis.includes(q)?'on':''}">${W[i]}</span>`}).join('');
+ $('cvStreak').textContent=st>1?`${st}日つづけて見に来てくれてる！`:'今日もいい日になりますように。';
+ $('cvDate').textContent=+k.slice(5,7)+'.'+ +k.slice(8,10);$('cvWk').textContent=W[wd(k)]+'曜日';
+ const f=FEST[k.slice(5)];if(f){$('cvFest').textContent=f;$('cvFest').hidden=false}
+ const pb=document.querySelector('#pals button');if(pb){$('cvPal').innerHTML=pb.innerHTML}
+ const L=dayItems(k).filter(x=>x.todo&&x.b>now).sort((x,y)=>(hot(y)-hot(x))||(y.last-x.last)||x.p-y.p),t=L[0];
+ const nx=EVENTS.filter(x=>T(x.s)>=T(k+'T00:00')+D&&hot(x)).sort((x,y)=>T(x.s)-T(y.s))[0];
+ const nm=pb?.getAttribute('aria-label')||'';
+ $('cvSay').innerHTML=`<small>${esc(nm)}</small>`+(t?`今日は<em>${esc(t.n)}</em>があるよ。${t.q?'「'+esc(t.q)+'」がおすすめ！':''}`:'今日はのんびり歩いてタマゴをかえそう。')+(nx?`<br><small style="color:var(--sub);display:block;margin-top:4px">次の注目：${md(nx.s.slice(0,10))} ${esc(nx.n)}</small>`:'');
+ $('csky').innerHTML=$('sky').innerHTML;
+ const c=$('cover'),close=()=>{c.classList.add('out');setTimeout(()=>{c.hidden=true;c.classList.remove('out')},340);try{localStorage.setItem('pogo-cover',k)}catch{}};
+ let seen=null;try{seen=localStorage.getItem('pogo-cover')}catch{}
+ if(seen!==k)c.hidden=false;
+ $('cvGo').addEventListener('click',close);$('title').addEventListener('click',()=>{c.hidden=false;$('cvGo').focus()});
+}
+setInterval(draw,6e4);
 }
 </script>
 </body></html>
