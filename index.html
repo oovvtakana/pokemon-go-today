@@ -487,6 +487,13 @@ nav a:nth-child(4)[aria-current]{background:var(--mint);box-shadow:0 4px 0 #5564
 .cv .stamps span{border-radius:10px}
 #more>summary{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 16px;border-radius:999px;background:var(--card);box-shadow:0 3px 0 var(--line),inset 0 0 0 1.5px var(--line)}
 </style>
+<style>
+/* 明るめの背景 */
+:root{--bg:light-dark(#fffdf9,#1a1815);--card:light-dark(#ffffff,#23201c);--soft:light-dark(#f8f4ec,#201d19);--line:light-dark(#ece5d9,#3a352f);--wall:light-dark(#f6f1e8,#2a2622)}
+:root[data-season=spring]{--wall:light-dark(#fbf0ee,#2c2523)}
+:root[data-season=summer]{--wall:light-dark(#eff6f1,#222823)}
+:root[data-season=autumn]{--wall:light-dark(#fbf1e4,#2d2520)}
+</style>
 <script>
 {
 /* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
