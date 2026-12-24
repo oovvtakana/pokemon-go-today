@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOこよみ</title>
-<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。ドット柄の空と、ずらした色の影で飾ったポップなポスター風のデザインで、生き物はステッカー風。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインで、時計の形のダイヤルと、木の棚に置き物のように並ぶ生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" href="icon.png?v=2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c21);--ink:light-dark(#10262c,#eaf4f3);--sub:light-dark(#4b6067,#a5bcc0);--line:light-dark(#d3dfe0,#28424a);--sea:light-dark(#0a5a68,#083f4a);--red:light-dark(#c8321f,#ff8a75);--soft:light-dark(#e3f1f1,#13303a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -82,6 +82,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
   <p class="fest" id="cvFest" hidden></p>
   <p class="say" id="cvSay"></p>
   <div class="pal" id="cvPal" aria-hidden="true"></div>
+  <div class="cshelf" aria-hidden="true"></div>
   <div class="stamps" id="cvSt" aria-label="今週ひらいた日"></div>
   <p class="streak" id="cvStreak"></p>
   <button type="button" class="go" id="cvGo">今日の冒険へ</button>
@@ -100,6 +101,8 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
   <path d="M0 112C90 92 170 100 250 110S360 98 400 104V150H0Z" fill="var(--h1)"/>
  </svg>
  <div class="pals" id="pals" role="group" aria-label="なかまたち"></div>
+ <svg class="vase" id="vase" viewBox="0 0 58 84" aria-hidden="true"></svg>
+ <div class="shelf" aria-hidden="true"></div>
  <p class="bub" id="bub" role="status" hidden></p>
  <div class="in">
  <div class="top">
@@ -140,7 +143,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
 #next time{font-weight:800;font-size:20px;line-height:1.25}#next time small{display:block}
 #next b{font-weight:800;line-height:1.4;display:block}#next p{font-size:14px;color:var(--sub)}
 </style>
-<section class="band next" data-v="coming"><div class="in"><h2>これからの予定</h2><ol id="next"></ol></div></section>
+<section class="band next" data-v="coming"><div class="in"><h2 data-en="Upcoming">これからの予定</h2><ol id="next"></ol></div></section>
 
 <style>
 .futa{display:grid;gap:18px;margin:18px 0 30px}@media(min-width:700px){.futa{grid-template-columns:1fr 1fr}}
@@ -159,7 +162,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
 #far .bar{height:8px;border-radius:4px;background:#f0a500;margin:6px 0}#far p{font-size:14px;color:var(--sub)}
 </style>
 <section class="band" data-v="pokefuta"><div class="in">
- <h2>東京23区のポケふたは上野公園の2枚</h2>
+ <h2 data-en="Manhole covers">東京23区のポケふたは上野公園の2枚</h2>
  <p>2枚は約100mしか離れていないので、まとめて回れます。</p>
  <div class="here"><button type="button" id="locBtn">現在地を取得</button><label for="spot">場所を選ぶ</label><select id="spot"></select></div>
  <details class="paste"><summary>Googleマップの現在地を使う</summary>
@@ -172,12 +175,12 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
   <article><p class="km"><span data-km="1"></span><small>台東区上野公園13-9</small></p><h3>ヤジロン・ドーミラー</h3><p>東京国立博物館の入場門付近。郵便ポストの前。</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=%E6%9D%B1%E4%BA%AC%E5%9B%BD%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8">ここへの道順</a></article>
  </div>
  <p style="margin-bottom:28px"><b>月曜日は両館とも原則休館です。</b>科学博物館は12月28日〜1月1日も休館。休館日に見られるかは確認できていないので、開館日に行くのが確実です。</p>
- <h2>そのほかの近いポケふた</h2>
+ <h2 data-en="A little farther">そのほかの近いポケふた</h2>
  <ul id="far"></ul>
  <p style="margin-top:16px"><a href="https://local.pokemon.jp/manhole/">全国の場所を公式サイト「ポケふた」で探す</a></p>
 </div></section>
 
-<section class="band" data-v="nakama"><div class="in"><h2>なかま図鑑</h2><p class="zk-lead">毎日3匹ずつ、丘に遊びに来ます。</p><ul class="zukan" id="zukan"></ul><p><small>このページのために考えたオリジナルの生き物です。</small></p></div></section>
+<section class="band" data-v="nakama"><div class="in"><h2 data-en="Our little friends">なかま図鑑</h2><p class="zk-lead">毎日3匹ずつ、丘に遊びに来ます。</p><ul class="zukan" id="zukan"></ul><p><small>このページのために考えたオリジナルの生き物です。</small></p></div></section>
 <footer class="band next"><div class="in"><p id="upd"></p>
 <p><small>時刻は日本時間です。予定が急に変わることもあるので、ゲームの「今日」画面もあわせて見てください。ファンが作った非公式のページです。</small></p>
 <p><small>情報元：<a href="https://pokemongo.com/ja/news/new-years-2027">Pokémon GO公式</a>、<a href="https://pokemongo.gamewith.jp/article/show/590093">GameWith(12月)</a>、<a href="https://pokemongo.gamewith.jp/article/show/595620">GameWith(1月)</a>、<a href="https://9db.jp/pokemongo/data/26946">9db</a>、<a href="https://pokemongohub.net/post/event/this-week-in-pokemon-go-december-21-27-2026/">Pokémon GO Hub</a>、<a href="https://doctorpokegogo.com/pokemon-go-weekly-december-21-27-2026/">ポケごご</a>、<a href="https://pokefuta.com/manhole/172">pokefuta.com</a>、<a href="https://ogurigo.jp/pokemon-manholes-across-japan/">ogurigo</a></small></p>
@@ -370,6 +373,82 @@ nav a:nth-child(1)[aria-current]{background:var(--red)}nav a:nth-child(2)[aria-c
 #lead{display:inline-block;margin-top:10px;background:var(--card);color:var(--ink);border:2px solid #1d2433;box-shadow:3px 3px 0 #1d2433;border-radius:12px;padding:6px 12px;font-size:16px;line-height:1.5;text-shadow:none}
 @media(min-width:700px){#lead{font-size:18px}}
 </style>
+<style>
+/* ===== 家具屋カタログ ===== */
+:root{--bg:light-dark(#f6f3ee,#1a1815);--card:light-dark(#fffdf9,#23201c);--ink:light-dark(#2b2622,#ece6dc);--sub:light-dark(#7a6f64,#a89d90);--line:light-dark(#e2dacd,#3a352f);--edge:var(--line);--soft:light-dark(#efe9df,#201d19);
+ --wall:light-dark(#e9e2d6,#2a2622);--wood:#b88a5c;--wood2:#8f6640;--red:#c2683f;--yel:#c9a03a;--pink:#c2683f;--blue:#5d7a92;--mint:#7d8f6a;--teal:#5d7a92;
+ --sk1:var(--wall);--h1:var(--bg);--h2:var(--wall);--tr:light-dark(#6f8a5e,#7d9a6a)}
+:root[data-season=spring]{--wall:light-dark(#efe3df,#2c2523);--tr:#d99aa6}
+:root[data-season=summer]{--wall:light-dark(#e3eae4,#222823);--tr:#5f9a6a}
+:root[data-season=autumn]{--wall:light-dark(#eee0cf,#2d2520);--tr:#c06a3a}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:400;letter-spacing:.02em}
+h2{font-family:"Shippori Mincho",serif;font-weight:600;font-size:clamp(22px,5vw,28px);background:none;padding:0;margin-left:0;letter-spacing:.06em}
+h2::before{content:attr(data-en);display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:15px;color:var(--sub);letter-spacing:.04em;margin-bottom:2px}
+.hero,.cover{background:var(--wall);color:var(--ink)}
+.hero h1,#lead{color:var(--ink)}
+.sky,.lights,.scene,.cover .ground{display:none!important}
+.logo{color:var(--ink);text-shadow:none;font-family:"Shippori Mincho",serif;font-weight:700;letter-spacing:.08em;gap:8px}
+.logo b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;background:none;border:0;box-shadow:none;color:var(--ink);transform:none;padding:0;font-size:.9em;border-bottom:1.5px solid var(--ink);border-radius:0;line-height:1}
+h1 .sub{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;color:var(--sub);letter-spacing:.12em}
+#lead{background:none;border:0;box-shadow:none;padding:0;font-weight:500;font-size:15px;margin-top:12px;text-shadow:none}
+.top{padding-bottom:92px}
+.shelf{position:absolute;left:0;right:0;bottom:0;height:16px;z-index:2;background:linear-gradient(var(--wood) 0 70%,var(--wood2) 70%);box-shadow:0 8px 14px #0000001f}
+.shelf::before{content:"";position:absolute;inset:3px 0 auto;height:1px;background:#ffffff40}
+.pals{bottom:15px;gap:6px}
+g[filter]{filter:none}.pals svg,.cv .pal svg{filter:drop-shadow(0 3px 2px #00000026)}
+.vase{position:absolute;right:max(5vw,16px);bottom:15px;z-index:2;width:58px;height:84px}
+.bub{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 18px #0000001a;border-radius:4px;bottom:96px}
+.bub::after{border-top-color:var(--card)}.bub b{color:var(--sub);font-weight:500;font-family:"Shippori Mincho",serif}
+.days-band{padding-top:16px}
+#days button{background:transparent;border:0;border-bottom:1.5px solid transparent;border-radius:0;box-shadow:none;color:var(--sub);font-weight:500}
+#days button b{color:var(--ink);font-family:"Shippori Mincho",serif;font-weight:600}
+#days [aria-pressed=true]{background:transparent;color:var(--ink);border-bottom-color:var(--ink);box-shadow:none}
+#todo{gap:0;padding-right:0;border-top:1px solid var(--line)}
+#todo li,#todo li:nth-child(n){background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:4px 0}
+#todo li.pop{background:var(--soft);box-shadow:none;padding-inline:8px 4px}
+#todo input{border:1.5px solid var(--ink);border-radius:50%;width:24px;height:24px;margin-top:17px}
+#todo input:checked{background:var(--ink);box-shadow:inset 0 0 0 4px var(--bg)}
+#todo strong{font-family:"Shippori Mincho",serif;font-weight:600;font-size:18px;letter-spacing:.03em}
+#todo i,#todo i.due{background:transparent;border:0;color:var(--sub);font-weight:500;padding:0}
+#todo i.due{color:var(--red);font-weight:700}
+#todo .cat{background:transparent;color:var(--cc);border:1px solid var(--cc);border-radius:2px;font-weight:500;letter-spacing:.06em}
+#todo li.c-yel .cat{color:var(--cc)}
+.star{background:transparent;border:1px solid var(--red);color:var(--red);border-radius:2px;font-weight:500}
+.star svg path{fill:var(--red)}
+#more{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent;padding-inline:0}
+.next{background:var(--soft)}
+#next li,#next li.hot{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent;margin:0;padding:14px 0}
+#next li.hot b{color:var(--red)}
+#next time{color:var(--ink);font-family:"Shippori Mincho",serif;font-weight:600}
+.futa article{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;box-shadow:none}
+.futa .km{color:var(--red)!important}.futa .km small{color:var(--sub)!important}
+.btn,#locBtn{background:var(--ink);color:var(--bg);border:0;border-radius:2px;box-shadow:none;font-weight:500;letter-spacing:.08em}
+#coordBtn{background:var(--ink);border-radius:2px}
+#far .bar{background:var(--wood);height:3px}
+nav{background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px #0000001a;backdrop-filter:blur(8px)}
+nav a,nav a[aria-current],nav a:nth-child(n)[aria-current]{color:var(--sub);opacity:1;background:transparent;font-weight:500;border-radius:0}
+nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.zukan{gap:0;border-top:1px solid var(--line)}
+.zukan li,.zukan li.today{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent;margin:0;padding:16px 0}
+.zi{background:var(--wall);border:0;border-radius:2px}
+.zn{font-family:"Shippori Mincho",serif;font-weight:600;letter-spacing:.04em}
+.zt{background:transparent;color:var(--t);border:1px solid var(--t);border-radius:2px;font-weight:500}
+.zr .now{background:var(--ink);color:var(--bg);border:0;border-radius:2px;font-weight:500}
+.cv .date{font-family:"Shippori Mincho",serif;font-weight:500;color:var(--ink);text-shadow:none;letter-spacing:.04em}
+.cv .wk{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:22px;color:var(--sub)}
+.cv .fest{background:transparent;color:var(--red);border:1px solid var(--red);box-shadow:none;border-radius:2px;font-weight:500}
+.cv .say{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px #0000001a;border-radius:4px;font-weight:500}
+.cv .say::after{border-top-color:var(--card);bottom:-10px}
+.cv .say em{color:var(--red)}.cv .say small{color:var(--sub);font-family:"Shippori Mincho",serif}
+.cv .pal{position:relative;z-index:3;margin-bottom:-2px}
+.cv .cshelf{width:100vw;height:18px;background:linear-gradient(var(--wood) 0 70%,var(--wood2) 70%);box-shadow:0 10px 18px #00000024;flex:none}
+.cv .stamps{margin-top:22px}
+.cv .stamps span,.cv .stamps span.on{border:1px solid var(--line);background:transparent;color:var(--sub);font-weight:500}
+.cv .stamps span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cv .streak{color:var(--sub);font-weight:500}
+.cv .go{background:var(--ink);color:var(--bg);border:0;border-radius:2px;box-shadow:none;font-weight:500;letter-spacing:.12em}
+#upd,footer small{color:var(--sub)}
+</style>
 <script>
 {
 /* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
@@ -435,7 +514,7 @@ const $=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#
 const T=x=>Date.parse(x+':00+09:00'),D=864e5,key=t=>new Date(t+324e5).toISOString().slice(0,10);
 const W='日月火水木金土',wd=k=>new Date(k+'T00:00Z').getUTCDay(),md=k=>+k.slice(5,7)+'/'+ +k.slice(8,10);
 const hm=t=>new Date(t+324e5).toISOString().slice(11,16).replace(/^0/,'');
-const COL=['#ffd23f','#ff8a75','#8fe3d0','#ffffff','#f7a8d0','#a9d0ff'];
+const COL=['#c9a03a','#c2683f','#7d8f6a','#5d7a92','#b9867a','#8c7aa8'];
 let sel=null;
 const load=k=>{try{return JSON.parse(localStorage.getItem('pogo-'+k))||[]}catch{return[]}};
 function dayItems(k){
@@ -457,15 +536,15 @@ function draw(){
  const todo=L.filter(x=>x.todo&&!(is&&x.b<=now)).sort((x,y)=>(y.last-x.last)||x.p-y.p);
  const top=todo.find(hot)||todo[0],hr=new Date().getHours(),hi=hr<4?'夜ふかしさん、':hr<11?'おはよう！':hr<18?'こんにちは！':'こんばんは！';
  $('lead').textContent=!todo.length?(is?'今日の分はぜんぶ終わり。おつかれさま！':'この日の予定はまだ入っていません。'):(is?hi:'')+`今日の目玉は「${top.n}」。`;
- let g=`<circle cx="200" cy="206" r="192" fill="#042f38"/><circle cx="200" cy="200" r="192" fill="#5d6d73"/><circle cx="200" cy="200" r="186" fill="#3b4a50"/>`;
+ let g=`<circle cx="200" cy="206" r="192" fill="#0000001a"/><circle cx="200" cy="200" r="192" fill="#2b2622"/><circle cx="200" cy="200" r="186" fill="#fbf8f2"/>`;
  for(let h=0;h<24;h++){const q=h/24*2*Math.PI-Math.PI/2,c=Math.cos(q),s=Math.sin(q);
-  g+=h%6?`<circle cx="${200+176*c}" cy="${200+176*s}" r="${h%3?3:5}" fill="#8b9ca2"/>`:`<text x="${200+174*c}" y="${206+174*s}" class="h" text-anchor="middle" font-size="17" fill="#fff">${h}</text>`}
- for(let i=0;i<6;i++)g+=`<circle cx="200" cy="200" r="${154-i*13}" fill="none" stroke="#2c393e" stroke-width="9"/>`;
+  g+=h%6?`<circle cx="${200+176*c}" cy="${200+176*s}" r="${h%3?3:5}" fill="#b5a792"/>`:`<text x="${200+174*c}" y="${206+174*s}" class="h" text-anchor="middle" font-size="17" fill="#2b2622">${h}</text>`}
+ for(let i=0;i<6;i++)g+=`<circle cx="200" cy="200" r="${154-i*13}" fill="none" stroke="#efe8dc" stroke-width="9"/>`;
  timed.forEach((x,i)=>{const h1=Math.max(0,(x.a-a)/36e5),h2=Math.min(23.95,(x.b-a)/36e5);g+=`<path d="${arc(154-i*13,h1,h2)}" fill="none" stroke="${COL[i]}" stroke-width="9" stroke-linecap="round"/>`});
- g+=`<circle cx="200" cy="200" r="78" fill="#0a5a68" stroke="#8b9ca2" stroke-width="3"/>`;
- for(let i=0;i<6;i++)g+=`<g transform="rotate(${i*60} 200 200)" stroke="#2f7f8c" stroke-width="4" stroke-linecap="round" fill="none"><path d="M200 200V130M200 150l-11-10M200 150l11-10"/></g>`;
- g+=`<text x="200" y="207" class="m" text-anchor="middle" font-size="44" fill="#fff">${md(k)}</text><text x="200" y="236" class="w" text-anchor="middle" font-size="19" fill="#ffd23f">${W[wd(k)]}曜日</text>`;
- if(is){const q=(now-a)/D*360;g+=`<g transform="rotate(${q.toFixed(1)} 200 200)"><path d="M200 118V28" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M191 20h18l-9 15z" fill="#fff"/></g>`}
+ g+=`<circle cx="200" cy="200" r="78" fill="#f4eee4" stroke="#d8cdbb" stroke-width="2"/>`;
+ for(let i=0;i<6;i++)g+=`<g transform="rotate(${i*60} 200 200)" stroke="#e3d9c9" stroke-width="3" stroke-linecap="round" fill="none"><path d="M200 200V130M200 150l-11-10M200 150l11-10"/></g>`;
+ g+=`<text x="200" y="207" class="m" text-anchor="middle" font-size="44" fill="#2b2622" font-family="Shippori Mincho,serif">${md(k)}</text><text x="200" y="236" class="w" text-anchor="middle" font-size="19" fill="#7a6f64">${W[wd(k)]}曜日</text>`;
+ if(is){const q=(now-a)/D*360;g+=`<g transform="rotate(${q.toFixed(1)} 200 200)"><path d="M200 118V28" stroke="#c2683f" stroke-width="4" stroke-linecap="round"/><path d="M191 20h18l-9 15z" fill="#c2683f"/></g>`}
  $('dial').innerHTML=g;
  let b='';for(let i=0;i<14;i++){const q=key(now+i*D);b+=`<button type="button" data-k="${q}" aria-pressed="${q===k}">${i?W[wd(q)]:'今日'}<b>${md(q)}</b></button>`}
  const sx=$('days').scrollLeft;$('days').innerHTML=b;$('days').scrollLeft=sx;
@@ -512,6 +591,7 @@ addEventListener('hashchange',view);document.addEventListener('visibilitychange'
  let tr='';[[30,84],[62,74],[96,70],[262,72],[300,66],[352,70],[380,74]].forEach(([x,y],i)=>{const h=i%2?34:26;
   tr+=S==='winter'?`<path d="M${x} ${y-h}l${h*.45} ${h}h-${h*.9}z"/><path d="M${x} ${y-h*.55}l${h*.55} ${h*.75}h-${h*1.1}z"/>`:`<circle cx="${x}" cy="${y-h*.55}" r="${h*.5}"/><rect x="${x-2}" y="${y-h*.2}" width="4" height="${h*.4}" fill="#6b4a2b"/>`});
  $('trees').innerHTML=tr;
+ $('vase').innerHTML=`<path d="M29 46C22 32 14 22 8 14M29 46C30 30 30 18 31 6M29 46C36 32 44 24 52 18" stroke="#6b5a45" stroke-width="1.4" fill="none"/>${[[8,14],[14,22],[31,6],[30,18],[52,18],[44,24],[20,30],[38,30]].map(([x,y],i)=>S==='winter'?`<path d="M${x} ${y-6}l4 8h-8z" fill="var(--tr)"/>`:`<circle cx="${x}" cy="${y}" r="${4+i%2}" fill="var(--tr)"/>`).join('')}<path d="M18 46h22l-2 30q-9 5-18 0z" fill="#d9cdb8"/><path d="M18 46h22l-.6 8h-20.8z" fill="#c8b99f"/>`;
  const n=S==='summer'?6:14;let sk='';for(let i=0;i<n;i++){const s=(S==='winter'?4:7)+(i*7%6);sk+=`<i style="left:${(i*37)%100}%;--s:${s}px;--d:${7+i%5*1.6}s;--w:-${(i*1.3)%9}s;--x:${(i%2?1:-1)*(20+i%4*14)}px"></i>`}
  $('sky').innerHTML=sk;
  if(false){let g='<path d="M0 6Q50 26 100 8T200 8T300 8T400 6" stroke="#0004" stroke-width="1.5" fill="none"/>',c=['#ffcb05','#e3350d','#4fd1d9','#fff','#6fdc6f'];for(let i=0;i<16;i++){const x=12+i*24.5,y=8+Math.abs(Math.sin((x/100)*Math.PI))*14;g+=`<circle cx="${x}" cy="${y}" r="4" fill="${c[i%5]}"/>`}$('lights').innerHTML=g}
