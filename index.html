@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOこよみ</title>
-<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインに、丸くかわいい文字と、押すと沈むおもちゃのようなボタンを合わせ、木わくの壁掛け時計の形の24時間ダイヤルと、木の棚の上を歩きまわる生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインに、丸くかわいい文字と、押すと沈むおもちゃのようなボタンを合わせ、季節で飾りが変わる木わくの壁掛け時計の形の24時間ダイヤルと、木の棚の上を歩きまわる生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -103,6 +103,7 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
  </svg>
  <div class="pals" id="pals" role="group" aria-label="なかまたち"></div>
  <svg class="bunting" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q200 18 400 4" stroke="#b88a5c" stroke-width="1.2" fill="none"/><path d="M8 6.3l10 0-5 13z" fill="#e07a55"/><path d="M32 9.0l10 0-5 13z" fill="#e3bd4c"/><path d="M56 11.3l10 0-5 13z" fill="#8fb07a"/><path d="M80 13.3l10 0-5 13z" fill="#6f9bc2"/><path d="M104 14.8l10 0-5 13z" fill="#e07a55"/><path d="M128 16.0l10 0-5 13z" fill="#e3bd4c"/><path d="M152 16.8l10 0-5 13z" fill="#8fb07a"/><path d="M176 17.2l10 0-5 13z" fill="#6f9bc2"/><path d="M200 17.3l10 0-5 13z" fill="#e07a55"/><path d="M224 16.9l10 0-5 13z" fill="#e3bd4c"/><path d="M248 16.2l10 0-5 13z" fill="#8fb07a"/><path d="M272 15.1l10 0-5 13z" fill="#6f9bc2"/><path d="M296 13.6l10 0-5 13z" fill="#e07a55"/><path d="M320 11.7l10 0-5 13z" fill="#e3bd4c"/><path d="M344 9.4l10 0-5 13z" fill="#8fb07a"/><path d="M368 6.8l10 0-5 13z" fill="#6f9bc2"/></svg>
+ <svg class="sobj" id="sobj" viewBox="0 0 40 60" aria-hidden="true"></svg>
  <div class="blocks" aria-hidden="true"><span>G</span><span>O</span><span>★</span></div>
  <svg class="vase" id="vase" viewBox="0 0 58 84" aria-hidden="true"></svg>
  <div class="shelf" aria-hidden="true"></div>
@@ -535,6 +536,10 @@ h2::before{color:#e07a55}
 .dial{filter:none}
 @media(max-width:699px){.dial .m{font-size:52px;transform:translateY(8px)}}
 </style>
+<style>
+.sobj{position:absolute;right:calc(max(5vw,16px) + 124px);bottom:15px;z-index:2;width:34px;height:51px}
+.pals{right:calc(max(5vw,16px) + 166px)}
+</style>
 <script>
 {
 /* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
@@ -615,6 +620,20 @@ const stk=x=>{const m=x.match(/^<ellipse[^>]*\/>/);return (m?m[0]:'')+'<g filter
 const cat=x=>/スポットライト|コミュニティ|ふかの日|スーパーメガ|レイドアワー/.test(x.n)?['yel','時間限定']:/レイド/.test(x.n)?['blue','レイド']:/マックス|シーニック|おひろめ|バトルリーグ|フライデー/.test(x.n)?['mint','毎日・バトル']:['pink','イベント'];
 const hot=x=>!!x.hot||/コミュニティ・デイ|ふかの日|スーパーメガレイド|初登場/.test(x.n+x.d);
 const STAR='<span class="star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z" fill="#e3350d"/></svg>注目</span>';
+const SEA=()=>{const m=new Date().getMonth()+1;return m<3||m===12?'winter':m<6?'spring':m<9?'summer':'autumn'};
+const MOTIF={winter:(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" stroke="#9fc3dd" stroke-width="2" stroke-linecap="round"><path d="M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5"/></g>`,
+ spring:(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z}) rotate(${x%60})"><ellipse rx="4" ry="7" fill="#f3b8c6"/></g>`,
+ summer:(x,y,z)=>`<circle cx="${x}" cy="${y}" r="${4*z}" fill="#a9d8ee"/>`,
+ autumn:(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z}) rotate(${x%90})"><path d="M0-8L2-2 8-3 3 1 5 7 0 3-5 7-3 1-8-3-2-2z" fill="#eab37a"/></g>`};
+function wreath(S){let w='';const pts=[...Array(19)].map((_,i)=>102+i*8.6);
+ pts.forEach((d,i)=>{const q=d*Math.PI/180,x=200+188*Math.cos(q),y=200+188*Math.sin(q),rot=d+90;
+  if(S==='winter')w+=`<g transform="translate(${x} ${y}) rotate(${rot+(i%2?40:-40)})"><path d="M0 0q15-12 32 0q-15 12-32 0z" fill="${i%3?'#4f8a5b':'#3d7049'}"/></g>`+(i%3===1?`<circle cx="${x}" cy="${y}" r="8" fill="#d8453a"/><circle cx="${x+9}" cy="${y-6}" r="7" fill="#d8453a"/><circle cx="${x-2}" cy="${y-3}" r="2.5" fill="#fff8"/>`:'');
+  else if(S==='spring')w+=i%2?`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse rx="7" ry="11" transform="rotate(${a}) translate(0 -10)" fill="#f4b6c6"/>`).join('')}<circle r="5" fill="#e3bd4c"/></g>`:`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 0q14-11 28 0q-14 11-28 0z" fill="#8fb07a"/></g>`;
+  else if(S==='summer')w+=i%3===0?`<g transform="translate(${x} ${y})"><circle r="17" fill="#6f9bc2"/><circle r="8" fill="#fff"/><circle r="3" fill="#e3bd4c"/></g>`:`<g transform="translate(${x} ${y}) rotate(${rot+(i%2?30:-30)})"><path d="M0 0q15-12 30 0q-15 12-30 0z" fill="#6fa86a"/></g>`;
+  else w+=`<g transform="translate(${x} ${y}) rotate(${rot+i*23}) scale(2.4)"><path d="M0-8L2-2 8-3 3 1 5 7 0 3-5 7-3 1-8-3-2-2z" fill="${['#d9572e','#e3bd4c','#c8432a','#e08a3c'][i%4]}"/></g>`});
+ const m=new Date().getMonth()+1,d=new Date().getDate();
+ if(m===12&&d>=18&&d<=25)w+=`<g transform="translate(200 388)"><path d="M0 0l-26-14v28zM0 0l26-14v28z" fill="#d8453a"/><circle r="7" fill="#b8352c"/><path d="M-4 4l-10 24M4 4l10 24" stroke="#d8453a" stroke-width="6" stroke-linecap="round"/></g>`;
+ return w}
 function draw(){
  const now=Date.now(),today=key(now),k=sel||today,a=T(k+'T00:00'),is=k===today,L=dayItems(k);
  const timed=L.filter(x=>x.part&&!x.bg).sort((x,y)=>(x.p||9)-(y.p||9)).slice(0,6).sort((x,y)=>x.b-y.b);
@@ -628,6 +647,7 @@ function draw(){
  g+=`<circle cx="200" cy="208" r="190" fill="#0000001c"/><circle cx="200" cy="200" r="190" fill="url(#oak)"/>`;
  for(let i=0;i<7;i++)g+=`<circle cx="200" cy="200" r="${184-i*2.2}" fill="none" stroke="#8f664018" stroke-width="1"/>`;
  g+=`<circle cx="200" cy="200" r="166" fill="#fffcf6"/><circle cx="200" cy="200" r="166" fill="none" stroke="#e8dccb" stroke-width="3"/>`;
+ {const S=SEA(),M=MOTIF[S];[[150,92,1],[262,110,.8],[108,250,.9],[290,262,1.1],[196,300,.7],[88,160,.7],[318,180,.8]].forEach(([x,y,z])=>g+=`<g opacity=".7">${M(x,y,z*1.4)}</g>`)}
  const CC=['#e07a55','#e3bd4c','#8fb07a','#6f9bc2'];
  for(let h=0;h<24;h++){const q=h/24*2*Math.PI-Math.PI/2,c=Math.cos(q),s=Math.sin(q);
   g+=h%6===0?`<circle cx="${200+148*c}" cy="${200+148*s}" r="9" fill="${CC[h/6]}"/>`:h%3===0?`<text x="${200+146*c}" y="${207+146*s}" class="h" text-anchor="middle" font-size="20" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#8a7b6a">${h}</text>`:`<path d="M${200+152*c} ${200+152*s}L${200+142*c} ${200+142*s}" stroke="#d7cab6" stroke-width="3" stroke-linecap="round"/>`}
@@ -636,7 +656,7 @@ function draw(){
  if(is){const q=(now-a)/D*360;g+=`<g transform="rotate(${q.toFixed(1)} 200 200)"><path d="M200 200V56" stroke="#2b2622" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="56" r="7" fill="#e07a55"/></g>`}
  g+=`<rect x="128" y="160" width="144" height="88" rx="22" fill="#fffcf6" stroke="#e8dccb" stroke-width="3"/>`;
  g+=`<text x="200" y="210" class="m" text-anchor="middle" font-size="40" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#2b2622">${md(k)}</text><text x="200" y="236" class="w" text-anchor="middle" font-size="17" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#8a7b6a">${W[wd(k)]}曜日</text>`;
- g+=`</g>`;
+ g+=wreath(SEA())+`</g>`;
  $('dial').innerHTML=g;
  let b='';for(let i=0;i<14;i++){const q=key(now+i*D);b+=`<button type="button" data-k="${q}" aria-pressed="${q===k}">${i?W[wd(q)]:'今日'}<b>${md(q)}</b></button>`}
  const sx=$('days').scrollLeft;$('days').innerHTML=b;$('days').scrollLeft=sx;
@@ -683,6 +703,11 @@ addEventListener('hashchange',view);document.addEventListener('visibilitychange'
  let tr='';[[30,84],[62,74],[96,70],[262,72],[300,66],[352,70],[380,74]].forEach(([x,y],i)=>{const h=i%2?34:26;
   tr+=S==='winter'?`<path d="M${x} ${y-h}l${h*.45} ${h}h-${h*.9}z"/><path d="M${x} ${y-h*.55}l${h*.55} ${h*.75}h-${h*1.1}z"/>`:`<circle cx="${x}" cy="${y-h*.55}" r="${h*.5}"/><rect x="${x-2}" y="${y-h*.2}" width="4" height="${h*.4}" fill="#6b4a2b"/>`});
  $('trees').innerHTML=tr;
+ $('sobj').innerHTML={winter:`<rect x="6" y="48" width="28" height="11" rx="3" fill="#8f6640"/><rect x="9" y="46" width="22" height="4" rx="2" fill="#b88a5c"/><circle cx="20" cy="30" r="17" fill="#e6f3fb" stroke="#cfe2ee" stroke-width="1.5"/><path d="M20 18l7 14h-14z" fill="#4f8a5b"/><path d="M20 24l8 15h-16z" fill="#3d7049"/><rect x="18" y="39" width="4" height="4" fill="#8f6640"/><g fill="#fff">${[[11,24],[27,20],[14,36],[29,33],[22,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6"/>`).join('')}</g><path d="M10 22q3-8 10-9" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+ spring:`<path d="M14 58q-4-14 6-20q10 6 6 20z" fill="#d9cdb8"/><path d="M20 38V8M20 22l9-8M20 16l-8-6" stroke="#6b5a45" stroke-width="1.4" fill="none"/>${[[20,8],[29,14],[12,10],[24,26],[14,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#f4b6c6"/>`).join('')}`,
+ summer:`<path d="M20 0V12" stroke="#9c8a74" stroke-width="1"/><path d="M8 26a12 12 0 0 1 24 0z" fill="#e6f3fb" stroke="#9fc3dd" stroke-width="1.5"/><path d="M12 22q4-6 8 0q4-6 8 0" stroke="#6f9bc2" stroke-width="1.5" fill="none"/><path d="M20 26V36" stroke="#9c8a74"/><rect x="15" y="36" width="10" height="16" rx="1" fill="#f4e3a6"/>`,
+ autumn:`<ellipse cx="20" cy="46" rx="16" ry="12" fill="#e08a3c"/><path d="M12 40q-2 8 2 16M20 34v24M28 40q2 8-2 16" stroke="#c46a26" stroke-width="1.4" fill="none"/><path d="M20 34q2-6 6-7" stroke="#6b5a45" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M24 30q6-4 9 1q-6 3-9-1z" fill="#8fb07a"/>`}[S];
+
  $('vase').innerHTML=`<path d="M29 46C22 32 14 22 8 14M29 46C30 30 30 18 31 6M29 46C36 32 44 24 52 18" stroke="#6b5a45" stroke-width="1.4" fill="none"/>${[[8,14],[14,22],[31,6],[30,18],[52,18],[44,24],[20,30],[38,30]].map(([x,y],i)=>S==='winter'?`<path d="M${x} ${y-6}l4 8h-8z" fill="var(--tr)"/>`:`<circle cx="${x}" cy="${y}" r="${4+i%2}" fill="var(--tr)"/>`).join('')}<path d="M18 46h22l-2 30q-9 5-18 0z" fill="#d9cdb8"/><path d="M18 46h22l-.6 8h-20.8z" fill="#c8b99f"/>`;
  const n=S==='summer'?6:14;let sk='';for(let i=0;i<n;i++){const s=(S==='winter'?4:7)+(i*7%6);sk+=`<i style="left:${(i*37)%100}%;--s:${s}px;--d:${7+i%5*1.6}s;--w:-${(i*1.3)%9}s;--x:${(i%2?1:-1)*(20+i%4*14)}px"></i>`}
  $('sky').innerHTML=sk;
