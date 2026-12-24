@@ -2,14 +2,14 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ポケモンGO 今日やること</title>
-<meta name="description" content="ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
-<meta name="theme-color" content="#0a5a68">
+<meta name="description" content="ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GO今日">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c21);--ink:light-dark(#10262c,#eaf4f3);--sub:light-dark(#4b6067,#a5bcc0);--line:light-dark(#d3dfe0,#28424a);--sea:light-dark(#0a5a68,#083f4a);--red:light-dark(#c8321f,#ff8a75);--soft:light-dark(#e3f1f1,#13303a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -21,7 +21,8 @@ a{color:inherit;text-underline-offset:3px}small{font-size:13px;color:var(--sub)}
 .band{padding:clamp(26px,4vw,52px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
 :focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+</head><body>
 
 <style>
 body{padding-bottom:72px}
@@ -41,15 +42,24 @@ nav a{display:grid;place-items:center;min-height:56px;text-decoration:none;font-
 nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
 [hidden]{display:none!important}
 </style>
-<nav aria-label="表示の切り替え"><a href="#today">今日</a><a href="#coming">これから</a><a href="#pokefuta">ポケふた</a></nav>
+<nav aria-label="表示の切り替え"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>今日</a><a href="#coming"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>これから</a><a href="#pokefuta"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="9"/><circle cx="12" cy="12" r="4"/><path d="M3 12h5M16 12h5"/></svg>ポケふた</a></nav>
 <div data-v="today">
-<header class="hero band"><div class="in">
+<header class="hero band">
+ <div class="sky" id="sky" aria-hidden="true"></div>
+ <svg class="lights" id="lights" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+ <svg class="scene" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+  <circle id="sun" cx="330" cy="70" r="26" fill="#fff3c4" opacity="0"/>
+  <path d="M0 84C70 54 140 60 200 78S330 52 400 70V150H0Z" fill="var(--h2)"/>
+  <g id="trees" fill="var(--tr)"></g>
+  <path d="M0 112C90 92 170 100 250 110S360 98 400 104V150H0Z" fill="var(--h1)"/>
+ </svg>
+ <div class="in">
  <div class="top">
   <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="24時間ダイヤル。その日のイベント開催時間"></svg>
   <div><h1 id="title">今日やること</h1><p id="lead"></p></div>
  </div>
- <div id="days" role="group" aria-label="日付を選ぶ"></div>
 </div></header>
+<div class="days-band"><div class="in"><div id="days" role="group" aria-label="日付を選ぶ"></div></div></div>
 
 <style>
 .do{padding-top:6px}
@@ -124,6 +134,55 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px #f0a500}
 <p><small>情報元：<a href="https://pokemongo.com/ja/news/new-years-2027">Pokémon GO公式</a>、<a href="https://pokemongo.gamewith.jp/article/show/590093">GameWith(12月)</a>、<a href="https://pokemongo.gamewith.jp/article/show/595620">GameWith(1月)</a>、<a href="https://9db.jp/pokemongo/data/26946">9db</a>、<a href="https://pokemongohub.net/post/event/this-week-in-pokemon-go-december-21-27-2026/">Pokémon GO Hub</a>、<a href="https://doctorpokegogo.com/pokemon-go-weekly-december-21-27-2026/">ポケごご</a>、<a href="https://pokefuta.com/manhole/172">pokefuta.com</a>、<a href="https://ogurigo.jp/pokemon-manholes-across-japan/">ogurigo</a></small></p>
 </div></footer>
 
+<style>
+/* ===== 見た目(季節テーマ) ===== */
+:root{--bg:light-dark(#f4f8fb,#0b1726);--card:light-dark(#fff,#13243a);--ink:light-dark(#14263a,#eef4fb);--sub:light-dark(#53657a,#a9b9cc);--line:light-dark(#e1e8f0,#22364f);--red:light-dark(#e3350d,#ff7a5c);--yel:#ffcb05;--teal:light-dark(#0a8f9c,#4fd1d9);--soft:light-dark(#eaf3f8,#172b44);--sea:#0a6f7c;
+ --sk1:light-dark(#2b7fd0,#0b1f3f);--sk2:light-dark(#8fd8f5,#27507e);--h1:light-dark(#f4f8fb,#0b1726);--h2:light-dark(#d6e8f5,#c8d7e8);--tr:light-dark(#1f7a63,#2f5e57);--pt:#fff}
+:root[data-season=spring]{--sk1:light-dark(#4aa9e8,#16294d);--sk2:light-dark(#c9ecff,#3d5e8a);--h1:light-dark(#9bdc74,#4f7d48);--h2:light-dark(#6fc35a,#3b6a3b);--tr:light-dark(#f59cc2,#b9668d);--pt:#ffc2da}
+:root[data-season=summer]{--sk1:light-dark(#0e9ae6,#0a2147);--sk2:light-dark(#86e6ff,#245f8c);--h1:light-dark(#5ccf63,#2f6e42);--h2:light-dark(#32ad4c,#235a36);--tr:light-dark(#17864a,#1e5a3a);--pt:#fff7b0}
+:root[data-season=autumn]{--sk1:light-dark(#ef7f3a,#2a1d3f);--sk2:light-dark(#ffd58c,#6b4a5c);--h1:light-dark(#e6a646,#7d5a2e);--h2:light-dark(#c9792e,#5e4024);--tr:light-dark(#d9461c,#9b3a20);--pt:#f08a2a}
+body{background:var(--bg);padding-bottom:96px}
+h1,h2{font-family:"Dela Gothic One","M PLUS Rounded 1c",sans-serif;font-weight:400;letter-spacing:.01em}
+h2{font-size:clamp(24px,5vw,32px)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--sk1),var(--sk2));padding-block:18px 0;isolation:isolate}
+.hero h1{text-shadow:0 2px 0 #0003}#lead{color:#fff;text-shadow:0 1px 2px #0005;font-weight:800}
+.top{position:relative;z-index:2;padding-bottom:78px}
+@media(min-width:700px){.top{padding-bottom:96px}}
+.scene{position:absolute;inset:auto 0 0;width:100%;height:150px;z-index:1;display:block}
+@media(min-width:700px){.scene{height:190px}}
+.dial{filter:drop-shadow(0 8px 0 #0002)}
+.sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sky i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:var(--pt);opacity:.9;animation:fall var(--d) linear var(--w) infinite}
+:root[data-season=spring] .sky i,:root[data-season=autumn] .sky i{border-radius:60% 0 60% 0}
+:root[data-season=summer] .sky i{border-radius:50%;opacity:.6;animation-name:float}
+@keyframes fall{to{transform:translate(var(--x),330px) rotate(300deg)}}
+@keyframes float{0%,100%{transform:translateY(60px)}50%{transform:translateY(40px)}}
+.lights{position:absolute;inset:0 0 auto;height:40px;z-index:1}
+.days-band{background:var(--bg);padding:12px max(5vw,16px) 2px}
+#days{margin:0;padding:4px 2px 8px}
+#days button{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 2px 0 var(--line);width:56px;min-height:56px}
+#days [aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 3px 0 #9e2306}
+.do{padding-top:10px}
+#todo{display:grid;gap:10px}
+#todo li{background:var(--card);border:0;border-radius:20px;box-shadow:0 3px 0 var(--line),0 6px 18px #0b2a4a0d;padding:0 14px 0 6px;grid-template-columns:48px 1fr}
+#todo input{border-color:var(--teal);margin:15px 0 0 8px}
+#todo input:checked{background:var(--yel);border-color:var(--yel);box-shadow:inset 0 0 0 5px var(--card)}
+#todo i{background:var(--soft)}
+#todo i.due{background:var(--red);color:#fff}
+#more{background:var(--card);border-radius:20px;padding:4px 16px 8px;box-shadow:0 3px 0 var(--line)}
+.next{background:var(--soft)}
+#next li{border-color:var(--line)}#next time{color:var(--red)}
+.futa article{background:linear-gradient(160deg,#0f7f8c,#0a5866);border-radius:24px;box-shadow:0 5px 0 #07434d}
+.btn{background:var(--yel);box-shadow:0 3px 0 #c79b00}
+#locBtn{background:var(--yel);box-shadow:0 3px 0 #c79b00}#coordBtn{background:var(--teal);color:#fff}
+.paste,#far li{border-color:var(--line)}.paste{background:var(--card)}
+#far .bar{background:linear-gradient(90deg,var(--yel),var(--red))}
+nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;border:0;border-radius:30px;background:var(--card);box-shadow:0 6px 24px #0b2a4a33;padding:6px;gap:6px}
+nav a{min-height:52px;border-radius:24px;font-size:14px;gap:0;line-height:1.2}
+nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+nav a[aria-current]{box-shadow:none;background:var(--red);color:#fff}
+footer.next{padding-bottom:40px}
+</style>
 <script>
 {
 /* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
@@ -254,6 +313,17 @@ function view(){const h=location.hash.slice(1),v=['today','coming','pokefuta'].i
  document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==v);
  document.querySelectorAll('nav a').forEach(x=>x.hash==='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',view);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+{const t=new Date(),m=t.getMonth()+1,d=t.getDate(),R=document.documentElement;
+ const S=m<3||m===12?'winter':m<6?'spring':m<9?'summer':'autumn';R.dataset.season=S;
+ const tc={winter:'#2b7fd0',spring:'#4aa9e8',summer:'#0e9ae6',autumn:'#ef7f3a'}[S];document.querySelector('meta[name=theme-color]').content=tc;
+ let tr='';[[30,84],[62,74],[96,70],[262,72],[300,66],[352,70],[380,74]].forEach(([x,y],i)=>{const h=i%2?34:26;
+  tr+=S==='winter'?`<path d="M${x} ${y-h}l${h*.45} ${h}h-${h*.9}z"/><path d="M${x} ${y-h*.55}l${h*.55} ${h*.75}h-${h*1.1}z"/>`:`<circle cx="${x}" cy="${y-h*.55}" r="${h*.5}"/><rect x="${x-2}" y="${y-h*.2}" width="4" height="${h*.4}" fill="#6b4a2b"/>`});
+ $('trees').innerHTML=tr;
+ const n=S==='summer'?10:26;let sk='';for(let i=0;i<n;i++){const s=(S==='winter'?4:7)+(i*7%6);sk+=`<i style="left:${(i*37)%100}%;--s:${s}px;--d:${7+i%5*1.6}s;--w:-${(i*1.3)%9}s;--x:${(i%2?1:-1)*(20+i%4*14)}px"></i>`}
+ $('sky').innerHTML=sk;
+ if(m===12&&d>=18&&d<=25){let g='<path d="M0 6Q50 26 100 8T200 8T300 8T400 6" stroke="#0004" stroke-width="1.5" fill="none"/>',c=['#ffcb05','#e3350d','#4fd1d9','#fff','#6fdc6f'];for(let i=0;i<16;i++){const x=12+i*24.5,y=8+Math.abs(Math.sin((x/100)*Math.PI))*14;g+=`<circle cx="${x}" cy="${y}" r="4" fill="${c[i%5]}"/>`}$('lights').innerHTML=g}
+ if(m===1&&d<=3){const u=$('sun');u.setAttribute('opacity','1');u.setAttribute('fill','#ffb347');u.setAttribute('cy','86');u.setAttribute('r','30')}
+}
 draw();view();setInterval(draw,6e4);
 }
 </script>
