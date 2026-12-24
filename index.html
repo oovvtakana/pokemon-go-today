@@ -568,6 +568,17 @@ h2::before{color:#e07a55}
 @keyframes bpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .bub{transform-origin:20% 100%}.cv .say{transform-origin:50% 100%}
 </style>
+<style>
+/* いつやるか を目立たせる */
+#todo summary{grid-template-columns:1fr;gap:4px}
+#todo summary i{order:-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;font-family:"Fredoka","Zen Maru Gothic",sans-serif;font-style:normal;font-weight:700;font-size:17px;line-height:1;padding:7px 12px 6px;border-radius:999px;background:light-dark(#f1ebe1,#2c271f)!important;color:var(--ink)!important;border:0!important;margin:0}
+#todo summary i::before{display:block!important;content:"";width:15px;height:15px;border:2.2px solid currentColor;border-radius:50%;background:linear-gradient(currentColor,currentColor) 50% 30%/2px 5px no-repeat,linear-gradient(currentColor,currentColor) 62% 50%/4px 2px no-repeat;box-sizing:border-box}
+#todo summary i em{font-style:normal;font-family:"Zen Maru Gothic",sans-serif;font-size:13px;font-weight:700;margin-left:-2px}
+#todo summary i.tday{background:#e3bd4c!important;color:#2b2622!important}
+#todo summary i.due{background:#e07a55!important;color:#fff!important;box-shadow:0 3px 0 #8f4429}
+#todo summary small{grid-column:auto}
+#todo strong{font-size:19px}
+</style>
 <script>
 {
 /* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
@@ -701,9 +712,9 @@ function draw(){
  let b='';for(let i=0;i<14;i++){const q=key(now+i*D);b+=`<button type="button" data-k="${q}" aria-pressed="${q===k}">${i?W[wd(q)]:'今日'}<b>${md(q)}</b></button>`}
  const sx=$('days').scrollLeft;$('days').innerHTML=b;$('days').scrollLeft=sx;
  const done=load(k),open=[...document.querySelectorAll('#todo details[open]')].map(x=>x.dataset.n);
- const when=x=>x.a>a&&!(is&&now>=x.a)?hm(x.a)+'から':x.b<a+D-6e5?hm(x.b)+'まで':x.daily?'1日中':md(key(x.b))+(x.b-T(key(x.b)+'T00:00')<432e5?' '+hm(x.b):'')+'まで';
+ const when=x=>x.a>a&&x.b<a+D-6e5?`${hm(x.a)}<em>〜</em>${hm(x.b)}`:x.a>a&&!(is&&now>=x.a)?hm(x.a)+'<em>から</em>':x.b<a+D-6e5?hm(x.b)+'<em>まで</em>':x.daily?'1日中':md(key(x.b))+(x.b-T(key(x.b)+'T00:00')<432e5?' '+hm(x.b):'')+'<em>まで</em>';
  $('todo').innerHTML=todo.map((x,i)=>{const c=timed.findIndex(y=>y.n===x.n);
-  const ct=cat(x);return `<li class="c-${ct[0]}${hot(x)||x.last?' pop':''}"><input type="checkbox" id="t${i}" aria-label="${esc(x.n)}を済みにする" data-n="${esc(x.n)}" ${done.includes(x.n)?'checked':''}><details data-n="${esc(x.n)}" ${open.includes(x.n)?'open':''}><summary><strong>${hot(x)?STAR:''}${esc(x.q||x.todo.split('。')[0])}</strong><i class="${x.last?'due':''}" style="--c:${c<0?'transparent':COL[c]}">${when(x)}</i><small><span class="cat">${ct[1]}</span>${esc(x.n)}</small></summary><p>${esc(x.todo)}</p></details></li>`}).join('');
+  const ct=cat(x);return `<li class="c-${ct[0]}${hot(x)||x.last?' pop':''}"><input type="checkbox" id="t${i}" aria-label="${esc(x.n)}を済みにする" data-n="${esc(x.n)}" ${done.includes(x.n)?'checked':''}><details data-n="${esc(x.n)}" ${open.includes(x.n)?'open':''}><summary><strong>${hot(x)?STAR:''}${esc(x.q||x.todo.split('。')[0])}</strong><i class="${x.last?'due':''} ${x.a>a||x.b<a+D-6e5||x.daily?'tday':''}">${when(x)}</i><small><span class="cat">${ct[1]}</span>${esc(x.n)}</small></summary><p>${esc(x.todo)}</p></details></li>`}).join('');
  $('all').innerHTML=L.sort((x,y)=>x.b-y.b).map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.d)}<br>${x.daily?'毎週'+W[wd(k)]+'曜日':`${md(key(x.a))} ${hm(x.a)}〜${key(x.b)===key(x.a)?'':md(key(x.b))+' '}${hm(x.b)}`}</span></li>`).join('');
  $('next').innerHTML=EVENTS.filter(x=>T(x.s)>=a+D&&!x.bg).sort((x,y)=>T(x.s)-T(y.s)).map(x=>{const q=x.s.slice(0,10);return `<li class="${hot(x)?'hot':''}"><time datetime="${x.s}">${md(q)}<small>${W[wd(q)]} ${hm(T(x.s))}</small></time><div><b>${hot(x)?STAR:''}${esc(x.n)}</b><p>${esc(x.d)}</p></div></li>`}).join('')||'<li><span></span><p>次の予定は発表後に追加されます。</p></li>';
  $('upd').textContent='イベント情報の最終確認：'+md(UPDATED)+'('+W[wd(UPDATED)]+')';
