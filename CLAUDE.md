@@ -12,7 +12,7 @@ GitHub Pagesで公開し、スマホのホーム画面に追加してアプリ�
 ## ファイル構成
 
 - `index.html` … ページ本体。CSS・JavaScript・イベントデータを1ファイルに含む。ビルド不要
-- `manifest.webmanifest`、`icon.png` … ホーム画面に追加したときの名前とアイコン
+- `manifest.webmanifest`、`icon.png`、`apple-touch-icon.png` … ホーム画面に追加したときの名前とアイコン
 - `docs/` … 要件定義などの工程ドキュメント
 
 ## イベントデータの更新ルール
