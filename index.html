@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOこよみ</title>
-<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインに、丸くかわいい文字と、押すと沈むおもちゃのようなボタンを合わせ、おもちゃの目覚まし時計の形の24時間ダイヤルと、木の棚の上を歩きまわる生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインに、丸くかわいい文字と、押すと沈むおもちゃのようなボタンを合わせ、木わくの壁掛け時計の形の24時間ダイヤルと、木の棚の上を歩きまわる生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -532,7 +532,7 @@ h2::before{color:#e07a55}
 @keyframes walk{0%{transform:translateX(0) scaleX(1)}44%{transform:translateX(var(--ww)) scaleX(1)}50%{transform:translateX(var(--ww)) scaleX(-1)}94%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
 @keyframes step{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg)}}
 .pals button:active{animation:hop .35s ease-out}
-.dial{filter:drop-shadow(0 6px 6px #0000001f)}
+.dial{filter:none}
 @media(max-width:699px){.dial .m{font-size:52px;transform:translateY(8px)}}
 </style>
 <script>
@@ -622,21 +622,20 @@ function draw(){
  const todo=L.filter(x=>x.todo&&!(is&&x.b<=now)).sort((x,y)=>(y.last-x.last)||x.p-y.p);
  const top=todo.find(hot)||todo[0],hr=new Date().getHours(),hi=hr<4?'夜ふかしさん、':hr<11?'おはよう！':hr<18?'こんにちは！':'こんばんは！';
  $('lead').textContent=!todo.length?(is?'今日の分はぜんぶ終わり。おつかれさま！':'この日の予定はまだ入っていません。'):(is?hi:'')+`今日の目玉は「${top.n}」。`;
- let g=`<defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc9b4"/><stop offset="1" stop-color="#2f8fc4"/></linearGradient></defs>`;
- g+=`<g fill="#8f4429"><rect x="112" y="350" width="22" height="40" rx="11" transform="rotate(28 123 370)"/><rect x="266" y="350" width="22" height="40" rx="11" transform="rotate(-28 277 370)"/></g>`;
- g+=`<path d="M128 58Q200 18 272 58" stroke="#8f4429" stroke-width="12" fill="none" stroke-linecap="round"/>`;
- for(const [x,r] of [[104,-28],[296,28]])g+=`<g transform="rotate(${r} ${x} 76)"><path d="M${x-40} 96a40 40 0 0 1 80 0z" fill="#e3bd4c"/><path d="M${x-40} 96h80" stroke="#b8902c" stroke-width="8" stroke-linecap="round"/><circle cx="${x}" cy="52" r="8" fill="#b8902c"/><path d="M${x-22} 80q8-14 22-16" stroke="#fff8" stroke-width="7" fill="none" stroke-linecap="round"/></g>`;
- g+=`<g transform="translate(200 222) scale(.86) translate(-200 -200)">`;
- g+=`<circle cx="200" cy="210" r="192" fill="#8f4429"/><circle cx="200" cy="200" r="192" fill="#e07a55"/><circle cx="200" cy="200" r="192" fill="none" stroke="#fff6" stroke-width="6" stroke-dasharray="120 1100" transform="rotate(200 200 200)"/><circle cx="200" cy="200" r="170" fill="#fffaf2"/>`;
+ let g=`<defs><linearGradient id="oak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b48a"/><stop offset="1" stop-color="#b88a5c"/></linearGradient></defs>`;
+ g+=`<path d="M200 6L150 46M200 6L250 46" stroke="#9c8a74" stroke-width="2"/><circle cx="200" cy="6" r="5" fill="#8f6640"/>`;
+ g+=`<g transform="translate(200 214) scale(.9) translate(-200 -200)">`;
+ g+=`<circle cx="200" cy="208" r="190" fill="#0000001c"/><circle cx="200" cy="200" r="190" fill="url(#oak)"/>`;
+ for(let i=0;i<7;i++)g+=`<circle cx="200" cy="200" r="${184-i*2.2}" fill="none" stroke="#8f664018" stroke-width="1"/>`;
+ g+=`<circle cx="200" cy="200" r="166" fill="#fffcf6"/><circle cx="200" cy="200" r="166" fill="none" stroke="#e8dccb" stroke-width="3"/>`;
  const CC=['#e07a55','#e3bd4c','#8fb07a','#6f9bc2'];
  for(let h=0;h<24;h++){const q=h/24*2*Math.PI-Math.PI/2,c=Math.cos(q),s=Math.sin(q);
-  g+=h%3?`<circle cx="${200+158*c}" cy="${200+158*s}" r="4" fill="#e6dccd"/>`:`<text x="${200+152*c}" y="${209+152*s}" class="h" text-anchor="middle" font-size="25" font-weight="700" font-family="Fredoka,Zen Maru Gothic,sans-serif" fill="${CC[(h/3)%4]}">${h}</text>`}
- for(let i=0;i<6;i++)g+=`<circle cx="200" cy="200" r="${128-i*11}" fill="none" stroke="#f3ece0" stroke-width="8"/>`;
- timed.forEach((x,i)=>{const h1=Math.max(0,(x.a-a)/36e5),h2=Math.min(23.95,(x.b-a)/36e5);g+=`<path d="${arc(128-i*11,h1,h2)}" fill="none" stroke="${COL[i]}" stroke-width="8" stroke-linecap="round"/>`});
- g+=`<circle cx="200" cy="204" r="68" fill="#1f6f8a33"/><circle cx="200" cy="200" r="66" fill="url(#dg)" stroke="#fff" stroke-width="6"/>`;
- g+=`<path d="M164 172q14-16 34-18" stroke="#fff8" stroke-width="6" fill="none" stroke-linecap="round"/>`;
- g+=`<text x="200" y="210" class="m" text-anchor="middle" font-size="42" font-weight="700" font-family="Fredoka,Zen Maru Gothic,sans-serif" fill="#fff">${md(k)}</text><text x="200" y="238" class="w" text-anchor="middle" font-size="18" font-weight="700" fill="#fff3c4">${W[wd(k)]}曜日</text>`;
- if(is){const q=(now-a)/D*360;g+=`<g transform="rotate(${q.toFixed(1)} 200 200)"><path d="M200 134V44" stroke="#2b2622" stroke-width="8" stroke-linecap="round"/><path d="M200 22l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#e3bd4c" stroke="#2b2622" stroke-width="3" stroke-linejoin="round"/></g>`}
+  g+=h%6===0?`<circle cx="${200+148*c}" cy="${200+148*s}" r="9" fill="${CC[h/6]}"/>`:h%3===0?`<text x="${200+146*c}" y="${207+146*s}" class="h" text-anchor="middle" font-size="20" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#8a7b6a">${h}</text>`:`<path d="M${200+152*c} ${200+152*s}L${200+142*c} ${200+142*s}" stroke="#d7cab6" stroke-width="3" stroke-linecap="round"/>`}
+ for(let i=0;i<6;i++)g+=`<circle cx="200" cy="200" r="${124-i*10}" fill="none" stroke="#f4ede2" stroke-width="6"/>`;
+ timed.forEach((x,i)=>{const h1=Math.max(0,(x.a-a)/36e5),h2=Math.min(23.95,(x.b-a)/36e5);g+=`<path d="${arc(124-i*10,h1,h2)}" fill="none" stroke="${COL[i]}" stroke-width="6" stroke-linecap="round"/>`});
+ if(is){const q=(now-a)/D*360;g+=`<g transform="rotate(${q.toFixed(1)} 200 200)"><path d="M200 200V56" stroke="#2b2622" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="56" r="7" fill="#e07a55"/></g>`}
+ g+=`<rect x="128" y="160" width="144" height="88" rx="22" fill="#fffcf6" stroke="#e8dccb" stroke-width="3"/>`;
+ g+=`<text x="200" y="210" class="m" text-anchor="middle" font-size="40" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#2b2622">${md(k)}</text><text x="200" y="236" class="w" text-anchor="middle" font-size="17" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#8a7b6a">${W[wd(k)]}曜日</text>`;
  g+=`</g>`;
  $('dial').innerHTML=g;
  let b='';for(let i=0;i<14;i++){const q=key(now+i*D);b+=`<button type="button" data-k="${q}" aria-pressed="${q===k}">${i?W[wd(q)]:'今日'}<b>${md(q)}</b></button>`}
