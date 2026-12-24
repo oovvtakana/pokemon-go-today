@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOこよみ</title>
-<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインで、時計の形のダイヤルと、木の棚に置き物のように並ぶ生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインに、丸くかわいい文字と、押すと沈むおもちゃのようなボタンを合わせ、時計の形のダイヤルと、木の棚に置き物のように並ぶ生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" href="icon.png?v=2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho:wght@500;600;700&family=Kiwi+Maru:wght@400;500&family=Fredoka:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c21);--ink:light-dark(#10262c,#eaf4f3);--sub:light-dark(#4b6067,#a5bcc0);--line:light-dark(#d3dfe0,#28424a);--sea:light-dark(#0a5a68,#083f4a);--red:light-dark(#c8321f,#ff8a75);--soft:light-dark(#e3f1f1,#13303a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -448,6 +448,44 @@ nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
 .cv .streak{color:var(--sub);font-weight:500}
 .cv .go{background:var(--ink);color:var(--bg);border:0;border-radius:2px;box-shadow:none;font-weight:500;letter-spacing:.12em}
 #upd,footer small{color:var(--sub)}
+</style>
+<style>
+/* ===== 文字はかわいく、ボタンはおもちゃ屋さん ===== */
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:500}
+h2,#todo strong,.zn,.cv .date,#next time,#days button b,.bub b,.cv .say small{font-family:"Kiwi Maru","Zen Maru Gothic",serif}
+h2{font-weight:500}#todo strong{font-weight:500}.zn{font-weight:500}
+h2::before,.cv .wk{font-family:"Fredoka","Zen Maru Gothic",sans-serif;font-style:normal;font-weight:600;letter-spacing:.02em}
+.logo{font-family:"Kiwi Maru",serif;font-weight:500;letter-spacing:.04em}
+.logo b{font-family:"Fredoka",sans-serif;font-style:normal;font-weight:700;font-size:.62em;color:#fff;background:var(--red);border:0;border-radius:999px;padding:.22em .5em .18em;box-shadow:0 3px 0 #8f4429;transform:rotate(-6deg)}
+.cv .date{font-weight:500}
+/* おもちゃのボタン */
+.toy,.btn,#locBtn,#coordBtn,.cv .go{border:0;border-radius:999px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--red);box-shadow:0 4px 0 #8f4429,inset 0 -2px 0 #0000001a,inset 0 2px 0 #ffffff40;transition:transform .08s,box-shadow .08s}
+.btn:active,#locBtn:active,#coordBtn:active,.cv .go:active,#days button:active,nav a:active{transform:translateY(3px);box-shadow:0 1px 0 #8f4429}
+#locBtn{background:var(--yel);color:#2b2622;box-shadow:0 4px 0 #8a6b20,inset 0 2px 0 #ffffff40}
+#coordBtn{background:var(--mint);box-shadow:0 4px 0 #55643f,inset 0 2px 0 #ffffff40}
+.futa .btn{background:var(--yel);color:#2b2622;box-shadow:0 4px 0 #8a6b20,inset 0 2px 0 #ffffff40}
+.cv .go{font-size:19px;min-height:60px;box-shadow:0 6px 0 #8f4429,inset 0 2px 0 #ffffff40}
+/* 日付は積み木 */
+#days{gap:10px;padding-bottom:10px}
+#days button{border:0;border-radius:14px;background:var(--card);color:var(--sub);box-shadow:0 4px 0 var(--line),inset 0 0 0 1.5px var(--line)}
+#days button:nth-child(4n+2){background:light-dark(#f1e4cf,#2c271f)}#days button:nth-child(4n+3){background:light-dark(#e5ead9,#232a20)}#days button:nth-child(4n){background:light-dark(#e1e8ee,#20262c)}
+#days [aria-pressed=true],#days [aria-pressed=true]:nth-child(n){background:var(--red);color:#fff;border:0;box-shadow:0 4px 0 #8f4429,inset 0 2px 0 #ffffff40;transform:translateY(-2px)}
+#days [aria-pressed=true] b{color:#fff}
+/* チェックはビーズ */
+#todo input{width:28px;height:28px;border:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--line),0 3px 0 var(--line);margin-top:15px}
+#todo input:checked{background:radial-gradient(circle at 35% 35%,#fff8 0 18%,transparent 20%),var(--mint);box-shadow:0 3px 0 #55643f}
+/* タブはおもちゃのボタン列 */
+nav{padding:8px;gap:8px}
+nav a,nav a[aria-current],nav a:nth-child(n)[aria-current]{border-radius:999px;box-shadow:none}
+nav a:nth-child(1)[aria-current]{color:#fff;background:var(--red);box-shadow:0 4px 0 #8f4429,inset 0 2px 0 #ffffff40}
+nav a:nth-child(n)[aria-current]{color:#fff}
+nav a:nth-child(2)[aria-current]{background:var(--blue);box-shadow:0 4px 0 #3f5567,inset 0 2px 0 #ffffff40}
+nav a:nth-child(3)[aria-current]{background:var(--yel);color:#2b2622!important;box-shadow:0 4px 0 #8a6b20,inset 0 2px 0 #ffffff40}
+nav a:nth-child(4)[aria-current]{background:var(--mint);box-shadow:0 4px 0 #55643f,inset 0 2px 0 #ffffff40}
+/* 札もまるく */
+#todo .cat,.star,.zt,.zr .now,.cv .fest{border-radius:999px;padding-inline:9px}
+.cv .stamps span{border-radius:10px}
+#more>summary{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 16px;border-radius:999px;background:var(--card);box-shadow:0 3px 0 var(--line),inset 0 0 0 1.5px var(--line)}
 </style>
 <script>
 {
