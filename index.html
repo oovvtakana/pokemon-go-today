@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOこよみ</title>
-<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインに、丸くかわいい文字と、押すと沈むおもちゃのようなボタンを合わせ、季節で飾りが変わる木わくの壁掛け時計の形の24時間ダイヤルと、木の棚の上を歩きまわる生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
+<meta name="description" content="GOこよみ。ポケモンGOのその日のイベントとやることを日本時間の日付で自動表示する非公式ページ。マンホール形の24時間ダイヤルで開催時間を示し、季節に合わせて空と丘の景色(冬は雪、春は桜など)が変わり、丘にいるオリジナルの小さな生き物をタップすると話しかけてくれる。1日の最初に開くと、日付と今日の目玉、連続で見た日数を載せた表紙が出る。家具屋さんのカタログのような生成りと木の色のデザインに、丸くかわいい文字と、押すと沈むおもちゃのようなボタンを合わせ、季節の景色が見える窓（冬は雪、春は桜の花びら、秋は落ち葉が舞い、夜は星空になる）と窓辺の日付カレンダーと、木の棚の上を歩きまわる生き物がいる。なかま図鑑のタブで生き物の一覧を見られる。短いチェックリストですぐ分かる。下のタブで今日、これから、ポケふた(ポケモンのマンホール)の場所を切り替える。イベントカレンダー、デイリーガイド。">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#2b7fd0">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -540,6 +540,20 @@ h2::before{color:#e07a55}
 .sobj{position:absolute;right:calc(max(5vw,16px) + 124px);bottom:15px;z-index:2;width:34px;height:51px}
 .pals{right:calc(max(5vw,16px) + 166px)}
 </style>
+<style>
+/* 窓 */
+.dial{overflow:visible}
+.dial .fl{animation:wfall var(--d) linear var(--dl) infinite}
+.dial .sp{animation-name:wfall2}
+.dial .fly{animation:wfly var(--d) ease-in-out var(--dl) infinite}
+@keyframes wfall{from{transform:translate(0,10px)}to{transform:translate(var(--dx),370px)}}
+@keyframes wfall2{0%{transform:translate(0,10px) rotate(0)}50%{transform:translate(calc(var(--dx)*-.6),190px) rotate(180deg)}100%{transform:translate(var(--dx),370px) rotate(360deg)}}
+@keyframes wfly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(10px,-14px);opacity:1}}
+.dial .fl,.dial .fly{transform-box:fill-box;transform-origin:center}
+.dial .nsk,.dial .stars{opacity:0;transition:opacity 1s}.dial.night .nsk,.dial.night .stars{opacity:1}.dial.night .sun{opacity:0}
+#todo i::before{display:none}
+@media(max-width:699px){.dial .m{font-size:46px;transform:none}.dial .w{display:none}}
+</style>
 <script>
 {
 /* === DATA START (毎日の更新ではこのブロックだけを書き換える) ===
@@ -634,6 +648,31 @@ function wreath(S){let w='';const pts=[...Array(19)].map((_,i)=>102+i*8.6);
  const m=new Date().getMonth()+1,d=new Date().getDate();
  if(m===12&&d>=18&&d<=25)w+=`<g transform="translate(200 388)"><path d="M0 0l-26-14v28zM0 0l26-14v28z" fill="#d8453a"/><circle r="7" fill="#b8352c"/><path d="M-4 4l-10 24M4 4l10 24" stroke="#d8453a" stroke-width="6" stroke-linecap="round"/></g>`;
  return w}
+function buildWin(){const S=SEA(),O={winter:['#bcdcf0','#eaf5fb','#ffffff','#e3eef5','#4f8a5b'],spring:['#bfe0f2','#f3f8fb','#cfe8b0','#b4d896','#f4b6c6'],summer:['#7cc8ec','#d6f0fb','#9fd88a','#7cc070','#3d8f5a'],autumn:['#f3c99a','#fbecd8','#e9c27c','#d9a85c','#d9572e']}[S];
+ let p='',n=S==='summer'?8:22;
+ for(let i=0;i<n;i++){const x=70+(i*53)%260,d=(5+i%5*1.3).toFixed(1),dl=(-(i*1.7)%9).toFixed(1),z=1+(i%3)*.5;
+  p+=S==='winter'?`<circle class="fl" style="--d:${d}s;--dl:${dl}s;--dx:${(i%2?1:-1)*(10+i%4*6)}px" cx="${x}" cy="0" r="${2+z}" fill="#fff"/>`
+   :S==='spring'?`<ellipse class="fl sp" style="--d:${(+d+2).toFixed(1)}s;--dl:${dl}s;--dx:${(i%2?1:-1)*(30+i%4*10)}px" cx="${x}" cy="0" rx="${3*z}" ry="${2*z}" fill="#f4b6c6"/>`
+   :S==='autumn'?`<path class="fl sp" style="--d:${(+d+3).toFixed(1)}s;--dl:${dl}s;--dx:${(i%2?1:-1)*(30+i%4*10)}px" d="M${x} -6l2 4 5-1-3 4 2 5-6-3-6 3 2-5-3-4 5 1z" fill="${['#d9572e','#e3bd4c','#e08a3c'][i%3]}"/>`
+   :`<circle class="fly" style="--d:${3+i%3}s;--dl:${-i}s" cx="${x}" cy="${150+(i*37)%120}" r="3" fill="#fff6c0"/>`}
+ const SH='M74 352V160A126 126 0 0 1 326 160V352Z';
+ $('dial').innerHTML=`<defs><clipPath id="wc"><path d="${SH}"/></clipPath><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${O[0]}"/><stop offset="1" stop-color="${O[1]}"/></linearGradient><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2c4d"/><stop offset="1" stop-color="#3f4f78"/></linearGradient></defs>
+ <path d="M54 368V160A146 146 0 0 1 346 160V368Z" fill="#c69a6c"/><path d="M54 368V160A146 146 0 0 1 346 160V368Z" fill="none" stroke="#a87b50" stroke-width="3"/>
+ <g clip-path="url(#wc)"><rect x="60" y="20" width="280" height="340" fill="url(#wsky)"/><rect class="nsk" x="60" y="20" width="280" height="340" fill="url(#nsky)"/>
+ <g class="stars" fill="#fff">${[[110,80],[260,70],[200,110],[150,140],[290,130],[230,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')}<path d="M262 92a20 20 0 1 0 14 34a16 16 0 1 1-14-34z" fill="#fff3c4"/></g>
+ <circle class="sun" cx="270" cy="96" r="22" fill="#fff3c4"/>
+ <path d="M60 280Q140 240 210 266T340 252V360H60Z" fill="${O[3]}"/>
+ ${[[110,268],[136,262],[262,256],[290,262]].map(([x,y],i)=>S==='winter'?`<path d="M${x} ${y-36}l14 36h-28z" fill="${O[4]}"/><path d="M${x} ${y-36}l6 14h-12z" fill="#fff"/>`:`<circle cx="${x}" cy="${y-16}" r="${14+i%2*4}" fill="${O[4]}"/><rect x="${x-2}" y="${y-4}" width="4" height="8" fill="#8f6640"/>`).join('')}
+ <path d="M60 312Q170 286 250 304T340 300V360H60Z" fill="${O[2]}"/>
+ <g class="parts">${p}</g></g>
+ <path d="M200 34V352M74 214H326" stroke="#c69a6c" stroke-width="9"/>
+ <path d="M${SH.slice(1)}" fill="none" stroke="#a87b50" stroke-width="2"/>
+ <rect x="36" y="352" width="328" height="22" rx="6" fill="#b88a5c"/><rect x="36" y="368" width="328" height="8" rx="4" fill="#8f6640"/>
+ ${S==='winter'?'<path d="M40 354q30-12 60-4t70-2 60 2 70-4 60 4v4H40z" fill="#fff"/>':''}
+ <g transform="translate(228 262) rotate(-5)"><rect x="0" y="4" width="150" height="104" rx="12" fill="#0000001f"/><rect x="0" y="0" width="150" height="104" rx="12" fill="#fffcf6" stroke="#e1d4c0" stroke-width="2.5"/><path d="M0 12a12 12 0 0 1 12-12h126a12 12 0 0 1 12 12v12H0z" fill="#e07a55"/><circle cx="36" cy="11" r="4.5" fill="#fff"/><circle cx="114" cy="11" r="4.5" fill="#fff"/>
+ <text id="wdate" class="m" x="75" y="72" text-anchor="middle" font-size="44" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#2b2622"></text><text id="wwk" class="w" x="75" y="96" text-anchor="middle" font-size="17" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#8a7b6a"></text></g>
+ ${S==='winter'?`<g transform="translate(118 30)">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*22} ${Math.sin(i/7*Math.PI)*10}q10-8 20 0q-10 8-20 0z" fill="#4f8a5b"/>`).join('')}<circle cx="80" cy="14" r="7" fill="#d8453a"/><circle cx="90" cy="10" r="6" fill="#d8453a"/></g>`:''}`;
+ $('dial').dataset.w=1;$('dial').setAttribute('aria-label','窓の外の景色と今日の日付')}
 function draw(){
  const now=Date.now(),today=key(now),k=sel||today,a=T(k+'T00:00'),is=k===today,L=dayItems(k);
  const timed=L.filter(x=>x.part&&!x.bg).sort((x,y)=>(x.p||9)-(y.p||9)).slice(0,6).sort((x,y)=>x.b-y.b);
@@ -641,23 +680,10 @@ function draw(){
  const todo=L.filter(x=>x.todo&&!(is&&x.b<=now)).sort((x,y)=>(y.last-x.last)||x.p-y.p);
  const top=todo.find(hot)||todo[0],hr=new Date().getHours(),hi=hr<4?'夜ふかしさん、':hr<11?'おはよう！':hr<18?'こんにちは！':'こんばんは！';
  $('lead').textContent=!todo.length?(is?'今日の分はぜんぶ終わり。おつかれさま！':'この日の予定はまだ入っていません。'):(is?hi:'')+`今日の目玉は「${top.n}」。`;
- let g=`<defs><linearGradient id="oak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b48a"/><stop offset="1" stop-color="#b88a5c"/></linearGradient></defs>`;
- g+=`<path d="M200 6L150 46M200 6L250 46" stroke="#9c8a74" stroke-width="2"/><circle cx="200" cy="6" r="5" fill="#8f6640"/>`;
- g+=`<g transform="translate(200 214) scale(.9) translate(-200 -200)">`;
- g+=`<circle cx="200" cy="208" r="190" fill="#0000001c"/><circle cx="200" cy="200" r="190" fill="url(#oak)"/>`;
- for(let i=0;i<7;i++)g+=`<circle cx="200" cy="200" r="${184-i*2.2}" fill="none" stroke="#8f664018" stroke-width="1"/>`;
- g+=`<circle cx="200" cy="200" r="166" fill="#fffcf6"/><circle cx="200" cy="200" r="166" fill="none" stroke="#e8dccb" stroke-width="3"/>`;
- {const S=SEA(),M=MOTIF[S];[[150,92,1],[262,110,.8],[108,250,.9],[290,262,1.1],[196,300,.7],[88,160,.7],[318,180,.8]].forEach(([x,y,z])=>g+=`<g opacity=".7">${M(x,y,z*1.4)}</g>`)}
- const CC=['#e07a55','#e3bd4c','#8fb07a','#6f9bc2'];
- for(let h=0;h<24;h++){const q=h/24*2*Math.PI-Math.PI/2,c=Math.cos(q),s=Math.sin(q);
-  g+=h%6===0?`<circle cx="${200+148*c}" cy="${200+148*s}" r="9" fill="${CC[h/6]}"/>`:h%3===0?`<text x="${200+146*c}" y="${207+146*s}" class="h" text-anchor="middle" font-size="20" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#8a7b6a">${h}</text>`:`<path d="M${200+152*c} ${200+152*s}L${200+142*c} ${200+142*s}" stroke="#d7cab6" stroke-width="3" stroke-linecap="round"/>`}
- for(let i=0;i<6;i++)g+=`<circle cx="200" cy="200" r="${124-i*10}" fill="none" stroke="#f4ede2" stroke-width="6"/>`;
- timed.forEach((x,i)=>{const h1=Math.max(0,(x.a-a)/36e5),h2=Math.min(23.95,(x.b-a)/36e5);g+=`<path d="${arc(124-i*10,h1,h2)}" fill="none" stroke="${COL[i]}" stroke-width="6" stroke-linecap="round"/>`});
- if(is){const q=(now-a)/D*360;g+=`<g transform="rotate(${q.toFixed(1)} 200 200)"><path d="M200 200V56" stroke="#2b2622" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="56" r="7" fill="#e07a55"/></g>`}
- g+=`<rect x="128" y="160" width="144" height="88" rx="22" fill="#fffcf6" stroke="#e8dccb" stroke-width="3"/>`;
- g+=`<text x="200" y="210" class="m" text-anchor="middle" font-size="40" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#2b2622">${md(k)}</text><text x="200" y="236" class="w" text-anchor="middle" font-size="17" font-family="Kiwi Maru,Zen Maru Gothic,serif" fill="#8a7b6a">${W[wd(k)]}曜日</text>`;
- g+=wreath(SEA())+`</g>`;
- $('dial').innerHTML=g;
+ if(!$('dial').dataset.w)buildWin();
+ $('wdate').textContent=md(k);$('wwk').textContent=W[wd(k)]+'曜日';
+ {const h=new Date().getHours();$('dial').classList.toggle('night',h>=18||h<5)}
+
  let b='';for(let i=0;i<14;i++){const q=key(now+i*D);b+=`<button type="button" data-k="${q}" aria-pressed="${q===k}">${i?W[wd(q)]:'今日'}<b>${md(q)}</b></button>`}
  const sx=$('days').scrollLeft;$('days').innerHTML=b;$('days').scrollLeft=sx;
  const done=load(k),open=[...document.querySelectorAll('#todo details[open]')].map(x=>x.dataset.n);
