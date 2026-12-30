@@ -14,6 +14,7 @@ GitHub Pagesで公開し、スマホのホーム画面に追加してアプリ�
 - `index.html` … ページ本体。CSS・JavaScript・イベントデータを1ファイルに含む。ビルド不要
 - `manifest.webmanifest`、`icon.png`、`apple-touch-icon.png` … ホーム画面に追加したときの名前とアイコン
 - `docs/` … 要件定義などの工程ドキュメント
+- `mahjong/` … 別アプリ「ひとり麻雀道場」。イベント更新の対象外。`engine.js` がルールと点数計算、`index.html` が画面。変更後は `node mahjong/test.js` を通す
 
 ## イベントデータの更新ルール
 
